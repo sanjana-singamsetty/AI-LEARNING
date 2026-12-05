@@ -1,0 +1,3976 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Machine Learning — Complete Learning Guide</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --surface: #fff;
+        --text: #172033;
+        --muted: #64748b;
+        --primary: #4f46e5;
+        --border: #e2e8f0;
+        --soft: #eef2ff;
+        --green: #15803d;
+        --code: #111827;
+        --code-text: #e5e7eb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          Arial,
+          sans-serif;
+        line-height: 1.7;
+      }
+      header {
+        background: #111827;
+        color: white;
+        padding: 38px 7%;
+        position: relative;
+      }
+      header h1 {
+        font-size: clamp(27px, 4vw, 42px);
+        line-height: 1.2;
+        margin: 0 0 12px;
+      }
+      header p {
+        max-width: 800px;
+        color: #cbd5e1;
+        margin: 0;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        max-width: 1500px;
+        margin: auto;
+        gap: 25px;
+        padding: 25px;
+      }
+      aside {
+        position: sticky;
+        top: 15px;
+        height: calc(100vh - 30px);
+        overflow: auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      aside h3 {
+        font-size: 14px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      aside a {
+        display: block;
+        padding: 7px 9px;
+        border-radius: 7px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 13px;
+      }
+      aside a:hover {
+        background: var(--soft);
+        color: var(--primary);
+      }
+      main {
+        min-width: 0;
+      }
+      section,
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 25px;
+        margin-bottom: 22px;
+      }
+      h2 {
+        font-size: 25px;
+        margin: 0 0 12px;
+      }
+      h3 {
+        font-size: 19px;
+        margin: 24px 0 8px;
+      }
+      h4 {
+        margin: 16px 0 5px;
+      }
+      p {
+        margin: 9px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .tag {
+        display: inline-block;
+        background: var(--soft);
+        color: var(--primary);
+        border-radius: 5px;
+        padding: 2px 8px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .callout {
+        background: #eff6ff;
+        border-left: 4px solid #3b82f6;
+        padding: 13px 16px;
+        border-radius: 7px;
+        margin: 15px 0;
+      }
+      .warning {
+        background: #fff7ed;
+        border-left: 4px solid #f97316;
+        padding: 13px 16px;
+        border-radius: 7px;
+        margin: 15px 0;
+      }
+      .success {
+        background: #f0fdf4;
+        border-left: 4px solid #16a34a;
+        padding: 13px 16px;
+        border-radius: 7px;
+        margin: 15px 0;
+      }
+      .formula {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 13px;
+        margin: 12px 0;
+        font-family: Georgia, serif;
+        font-size: 17px;
+        overflow-x: auto;
+      }
+      pre {
+        background: var(--code);
+        color: var(--code-text);
+        padding: 17px;
+        border-radius: 9px;
+        overflow-x: auto;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      code {
+        font-family: Consolas, monospace;
+      }
+      p code,
+      li code {
+        background: #eef2f7;
+        padding: 2px 5px;
+        border-radius: 4px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 13px 0;
+        font-size: 14px;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f1f5f9;
+      }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        margin: 12px 0;
+        padding: 12px 15px;
+        background: #fff;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      details[open] summary {
+        color: var(--primary);
+        margin-bottom: 12px;
+      }
+      .search {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      .progress {
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .progress span {
+        display: block;
+        height: 100%;
+        background: #4f46e5;
+        width: 0;
+      }
+      .check {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        margin: 9px 0;
+      }
+      .check input {
+        margin-top: 6px;
+      }
+      button {
+        border: 0;
+        border-radius: 7px;
+        padding: 9px 13px;
+        background: var(--primary);
+        color: white;
+        cursor: pointer;
+      }
+      footer {
+        text-align: center;
+        padding: 30px;
+        color: var(--muted);
+      }
+      @media (max-width: 850px) {
+        .layout {
+          display: block;
+          padding: 12px;
+        }
+        aside {
+          position: relative;
+          top: 0;
+          height: auto;
+          margin-bottom: 18px;
+        }
+        section {
+          padding: 18px;
+        }
+      }
+      @media print {
+        aside,
+        .search,
+        button {
+          display: none;
+        }
+        body {
+          background: white;
+        }
+        .layout {
+          display: block;
+        }
+        section {
+          break-inside: avoid;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <span class="tag">BEGINNER TO ADVANCED</span>
+      <h1>Complete Machine Learning Study Guide</h1>
+      <p>
+        A practical, topic-wise guide to Statistics, Data Preprocessing, Machine
+        Learning Fundamentals, Supervised Learning, Unsupervised Learning,
+        Evaluation, Feature Engineering and Advanced ML.
+      </p>
+      <p style="margin-top: 15px; font-size: 13px">
+        Learning approach: Concept → Intuition → Mathematics → Python →
+        Real-world application → Interview preparation.
+      </p>
+    </header>
+
+    <div class="layout">
+      <aside>
+        <h3>Learning navigation</h3>
+        <input class="search" id="search" placeholder="Search topics..." />
+        <div class="progress"><span id="progressBar"></span></div>
+        <p class="muted" id="progressText" style="font-size: 12px">
+          0 topics completed
+        </p>
+        <div id="nav">
+          <a href="#statistics">1. Statistics</a>
+          <a href="#preprocessing">2. Data preprocessing & EDA</a>
+          <a href="#fundamentals">3. ML fundamentals</a>
+          <a href="#regression">4. Regression</a>
+          <a href="#classification">5. Classification</a>
+          <a href="#unsupervised">6. Unsupervised learning</a>
+          <a href="#evaluation">7. Model evaluation</a>
+          <a href="#features">8. Feature engineering</a>
+          <a href="#ensemble">9. Ensemble learning</a>
+          <a href="#advanced">10. Advanced ML</a>
+          <a href="#project">11. End-to-end project</a>
+          <a href="#revision">12. Revision checklist</a>
+        </div>
+      </aside>
+
+      <main>
+        <section>
+          <h2>How to study this guide</h2>
+          <p>
+            This guide uses a telecom customer churn problem as a recurring
+            example. Imagine a telecom company wants to predict which customers
+            are likely to cancel their subscriptions.
+          </p>
+          <div class="callout">
+            <b>Example business problem:</b> The company has historical customer
+            information such as tenure, monthly charges, contract type, support
+            usage and whether the customer eventually churned. The goal is to
+            identify patterns and build a model that predicts future churn.
+          </div>
+          <h3>Understand the dataset</h3>
+          <table>
+            <tr>
+              <th>Column</th>
+              <th>Meaning</th>
+              <th>Type</th>
+            </tr>
+            <tr>
+              <td>customerID</td>
+              <td>Unique customer identifier</td>
+              <td>Identifier</td>
+            </tr>
+            <tr>
+              <td>tenure</td>
+              <td>Number of months as a customer</td>
+              <td>Numerical</td>
+            </tr>
+            <tr>
+              <td>MonthlyCharges</td>
+              <td>Monthly subscription charges</td>
+              <td>Numerical</td>
+            </tr>
+            <tr>
+              <td>TotalCharges</td>
+              <td>Total amount charged</td>
+              <td>Numerical after cleaning</td>
+            </tr>
+            <tr>
+              <td>Contract</td>
+              <td>Month-to-month, one-year, two-year</td>
+              <td>Categorical</td>
+            </tr>
+            <tr>
+              <td>Churn</td>
+              <td>Whether the customer left</td>
+              <td>Target</td>
+            </tr>
+          </table>
+          <p>
+            In the standard IBM Telco dataset there are 7,043 records and 21
+            columns. The churn column has 1,869 positive examples.
+          </p>
+          <p>
+            <b>Learning rule:</b> For each topic, understand the definition,
+            calculate a small example manually, implement it in Python, and
+            explain when you would use it in a real ML system.
+          </p>
+        </section>
+
+        <!-- STATISTICS -->
+        <section id="statistics">
+          <h2>1. Statistics for Machine Learning</h2>
+          <span class="tag">Prerequisite</span>
+          <p>
+            Statistics helps us understand data, identify patterns, quantify
+            uncertainty, compare groups and evaluate whether an observed result
+            is meaningful.
+          </p>
+
+          <details open>
+            <summary>1.1 Population vs Sample</summary>
+            <h4>What is a population?</h4>
+            <p>
+              A population is the complete group we want to study. A sample is a
+              smaller subset selected from that population.
+            </p>
+            <table>
+              <tr>
+                <th>Concept</th>
+                <th>Example</th>
+              </tr>
+              <tr>
+                <td>Population</td>
+                <td>Every customer of a telecom company</td>
+              </tr>
+              <tr>
+                <td>Sample</td>
+                <td>1,000 customers selected for analysis</td>
+              </tr>
+              <tr>
+                <td>Population mean (μ)</td>
+                <td>Average monthly charge of every customer</td>
+              </tr>
+              <tr>
+                <td>Sample mean (x̄)</td>
+                <td>Average monthly charge of selected customers</td>
+              </tr>
+            </table>
+            <p>
+              Why sample? Collecting data from an entire population may be
+              expensive, slow or impossible. We use a sample to estimate
+              population characteristics.
+            </p>
+            <div class="formula">
+              Population mean: μ = Σx / N<br />Sample mean: x̄ = Σx / n
+            </div>
+            <pre><code>import numpy as np
+
+sample = np.array([100, 120, 130, 150, 200])
+print(sample.mean())</code></pre>
+            <div class="callout">
+              <b>Real-world example:</b> A telecom provider wants to estimate
+              customer satisfaction. It surveys 500 customers instead of
+              contacting every customer.
+            </div>
+            <p>
+              <b>Interview takeaway:</b> A sample should represent the
+              population. A biased sample can produce misleading conclusions.
+            </p>
+          </details>
+
+          <details>
+            <summary>1.2 Sampling and Sampling Techniques</summary>
+            <p>
+              Sampling is the process of selecting observations from a
+              population.
+            </p>
+            <table>
+              <tr>
+                <th>Technique</th>
+                <th>Explanation</th>
+                <th>Example</th>
+              </tr>
+              <tr>
+                <td>Simple random</td>
+                <td>Every observation has an equal selection chance.</td>
+                <td>Randomly select 500 customers.</td>
+              </tr>
+              <tr>
+                <td>Stratified</td>
+                <td>Divide into groups, then sample from each group.</td>
+                <td>Sample customers from each contract type.</td>
+              </tr>
+              <tr>
+                <td>Systematic</td>
+                <td>Select every kth observation after a starting point.</td>
+                <td>Every 10th customer.</td>
+              </tr>
+              <tr>
+                <td>Cluster</td>
+                <td>Randomly select entire groups or clusters.</td>
+                <td>Select several branches and survey their customers.</td>
+              </tr>
+              <tr>
+                <td>Convenience</td>
+                <td>Select easily accessible observations.</td>
+                <td>Survey customers who respond first.</td>
+              </tr>
+            </table>
+            <p>
+              Stratified sampling is particularly useful when the target classes
+              are imbalanced or when important subgroups must be represented.
+            </p>
+            <pre><code>from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)</code></pre>
+            <p>
+              <b>Why stratify?</b> If 27% of customers churn in the full
+              dataset, stratification aims to preserve approximately that
+              proportion in training and test sets.
+            </p>
+          </details>
+
+          <details>
+            <summary>1.3 Mean, Median, Mode and Central Tendency</summary>
+            <p>
+              Central tendency describes the center or typical value of a
+              dataset.
+            </p>
+            <ul>
+              <li>
+                <b>Mean:</b> Sum of values divided by the number of values.
+              </li>
+              <li><b>Median:</b> Middle value after sorting.</li>
+              <li><b>Mode:</b> Most frequently occurring value.</li>
+            </ul>
+            <div class="formula">Mean = Σx / n</div>
+            <p>Example: Monthly spending is [100, 120, 130, 150, 500].</p>
+            <ul>
+              <li>Mean = 1,000 / 5 = 200</li>
+              <li>Median = 130</li>
+              <li>Mode = No mode, because every value occurs once.</li>
+            </ul>
+            <p>
+              The unusually high value 500 pulls the mean upward. The median
+              better represents a typical customer in this example.
+            </p>
+            <pre><code>import numpy as np
+from scipy import stats
+
+values = [100, 120, 130, 150, 500]
+
+print("Mean:", np.mean(values))
+print("Median:", np.median(values))
+print("Mode:", stats.mode(values, keepdims=True))</code></pre>
+            <p>
+              <b>When to use:</b> Mean for reasonably symmetric data; median for
+              skewed data or data with extreme outliers; mode for the most
+              common category.
+            </p>
+          </details>
+
+          <details>
+            <summary>1.4 Range, IQR and Dispersion</summary>
+            <p>Dispersion describes how spread out observations are.</p>
+            <div class="formula">Range = Maximum − Minimum</div>
+            <p>
+              The interquartile range (IQR) describes the spread of the middle
+              50% of the data.
+            </p>
+            <div class="formula">IQR = Q3 − Q1</div>
+            <p>
+              Example: [10, 20, 30, 40, 50, 60, 70]. Using the median-of-halves
+              convention, Q1 = 20 and Q3 = 60, so IQR = 40.
+            </p>
+            <p>
+              Quartile calculation conventions can differ slightly between
+              software packages, especially for small datasets.
+            </p>
+            <pre><code>import numpy as np
+
+x = [10, 20, 30, 40, 50, 60, 70]
+q1 = np.percentile(x, 25)
+q3 = np.percentile(x, 75)
+
+print("Range:", max(x) - min(x))
+print("Q1:", q1)
+print("Q3:", q3)
+print("IQR:", q3 - q1)</code></pre>
+            <div class="callout">
+              <b>Real-world example:</b> Two customer segments may have the same
+              average monthly spending but very different spending variation.
+              Dispersion reveals this difference.
+            </div>
+          </details>
+
+          <details>
+            <summary>1.5 Variance and Standard Deviation</summary>
+            <p>
+              Variance measures the average squared deviation from the mean.
+              Standard deviation is the square root of variance.
+            </p>
+            <div class="formula">
+              Population variance: σ² = Σ(x − μ)² / N<br />
+              Sample variance: s² = Σ(x − x̄)² / (n − 1)<br />
+              Standard deviation: s = √s²
+            </div>
+            <p>
+              Example: [2, 4, 6]. Mean = 4. Squared deviations are 4, 0 and 4.
+              Sample variance = 8 / 2 = 4. Sample standard deviation = 2.
+            </p>
+            <pre><code>import numpy as np
+
+x = [2, 4, 6]
+
+print("Population variance:", np.var(x))
+print("Sample variance:", np.var(x, ddof=1))
+print("Sample std:", np.std(x, ddof=1))</code></pre>
+            <p>
+              Use <code>ddof=1</code> for sample variance and standard deviation
+              in NumPy. The default <code>ddof=0</code> computes
+              population-style values.
+            </p>
+            <p>
+              <b>ML connection:</b> Variance appears in PCA, feature analysis,
+              distribution analysis and statistical modeling.
+            </p>
+          </details>
+
+          <details>
+            <summary>1.6 Percentiles and Quartiles</summary>
+            <p>
+              A percentile indicates the value below which a given percentage of
+              observations falls.
+            </p>
+            <ul>
+              <li>25th percentile = Q1</li>
+              <li>50th percentile = median (Q2)</li>
+              <li>75th percentile = Q3</li>
+              <li>
+                90th percentile = value at or below which approximately 90% of
+                observations fall.
+              </li>
+            </ul>
+            <pre><code>import numpy as np
+
+charges = [20, 30, 40, 50, 60, 70, 80]
+
+print(np.percentile(charges, 25))
+print(np.percentile(charges, 50))
+print(np.percentile(charges, 90))</code></pre>
+            <div class="callout">
+              Business use: A company may analyze the 90th percentile of
+              customer charges to understand high-spending customers.
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              1.7 Distribution, Normal Distribution and Skewness
+            </summary>
+            <p>
+              A distribution describes how values are spread across possible
+              outcomes.
+            </p>
+            <p>
+              A normal distribution is symmetric and bell-shaped. Its mean,
+              median and mode are equal in an ideal normal distribution.
+            </p>
+            <div class="formula">
+              Normal distribution: X ~ N(μ, σ²)<br />
+              Approximately 68% of values lie within 1 standard deviation of the
+              mean, 95% within 2, and 99.7% within 3.
+            </div>
+            <p><b>Skewness</b> measures distribution asymmetry.</p>
+            <table>
+              <tr>
+                <th>Type</th>
+                <th>Meaning</th>
+              </tr>
+              <tr>
+                <td>Zero skew</td>
+                <td>Approximately symmetric</td>
+              </tr>
+              <tr>
+                <td>Positive skew</td>
+                <td>Long tail on the right; often mean greater than median</td>
+              </tr>
+              <tr>
+                <td>Negative skew</td>
+                <td>Long tail on the left; often mean less than median</td>
+              </tr>
+            </table>
+            <pre><code>import pandas as pd
+
+df["TotalCharges"].hist()
+print("Skewness:", df["TotalCharges"].skew())</code></pre>
+            <p>
+              <b>Real-world example:</b> Income and customer lifetime spending
+              are often right-skewed because a small number of people spend much
+              more than most.
+            </p>
+            <p>
+              Skewed data may benefit from transformations such as logarithms,
+              depending on the model and the data's meaning.
+            </p>
+          </details>
+
+          <details>
+            <summary>1.8 Kurtosis and Tail Behavior</summary>
+            <p>
+              Kurtosis describes aspects of tail heaviness and extreme-value
+              behavior relative to a normal distribution. Excess kurtosis is
+              often reported.
+            </p>
+            <table>
+              <tr>
+                <th>Excess kurtosis</th>
+                <th>Interpretation</th>
+              </tr>
+              <tr>
+                <td>Approximately 0</td>
+                <td>Normal-distribution reference</td>
+              </tr>
+              <tr>
+                <td>Positive</td>
+                <td>Heavier tails than normal in many cases</td>
+              </tr>
+              <tr>
+                <td>Negative</td>
+                <td>Lighter tails than normal in many cases</td>
+              </tr>
+            </table>
+            <pre><code>print(df["MonthlyCharges"].kurtosis())</code></pre>
+            <p>
+              <b>ML connection:</b> Tail behavior helps identify whether extreme
+              observations may be important, whether assumptions are plausible,
+              and whether robust methods should be considered.
+            </p>
+          </details>
+
+          <details>
+            <summary>1.9 Covariance</summary>
+            <p>
+              Covariance measures whether two numerical variables tend to move
+              together.
+            </p>
+            <div class="formula">Cov(X,Y) = Σ[(Xi − x̄)(Yi − ȳ)] / (n − 1)</div>
+            <ul>
+              <li>Positive covariance: variables tend to increase together.</li>
+              <li>
+                Negative covariance: one tends to increase as the other
+                decreases.
+              </li>
+              <li>Near-zero covariance: little linear co-movement.</li>
+            </ul>
+            <p>
+              Example: As tenure increases, total charges often increase. This
+              can produce positive covariance.
+            </p>
+            <pre><code>import numpy as np
+
+tenure = [1, 2, 3, 4, 5]
+charges = [50, 100, 150, 200, 250]
+
+print(np.cov(tenure, charges))</code></pre>
+            <p>
+              Covariance depends on measurement units, so its magnitude is
+              difficult to compare across different feature pairs.
+            </p>
+          </details>
+
+          <details>
+            <summary>1.10 Correlation: Pearson and Spearman</summary>
+            <p>
+              Correlation measures the strength and direction of association.
+              Unlike covariance, common correlation coefficients are unitless
+              and range from -1 to +1.
+            </p>
+            <table>
+              <tr>
+                <th>Value</th>
+                <th>Interpretation</th>
+              </tr>
+              <tr>
+                <td>+1</td>
+                <td>Perfect positive association</td>
+              </tr>
+              <tr>
+                <td>0</td>
+                <td>No measured association of that type</td>
+              </tr>
+              <tr>
+                <td>-1</td>
+                <td>Perfect negative association</td>
+              </tr>
+            </table>
+            <p><b>Pearson:</b> Measures linear association.</p>
+            <p>
+              <b>Spearman:</b> Measures monotonic association using ranks. It
+              can capture monotonic relationships that are not linear.
+            </p>
+            <pre><code>print(df[["tenure", "MonthlyCharges", "TotalCharges"]]
+      .corr(method="pearson"))
+
+print(df[["tenure", "MonthlyCharges", "TotalCharges"]]
+      .corr(method="spearman"))</code></pre>
+            <div class="warning">
+              <b>Important:</b> Correlation does not prove causation. Two
+              variables can be correlated because of a third variable or
+              coincidence.
+            </div>
+          </details>
+
+          <details>
+            <summary>1.11 Confidence Intervals and Estimation</summary>
+            <p>
+              A confidence interval is a range produced by a procedure that,
+              over repeated sampling, captures the true population parameter at
+              a specified long-run rate.
+            </p>
+            <div class="formula">
+              Approximate 95% interval for a mean (large sample):<br />
+              x̄ ± 1.96 × (s / √n)
+            </div>
+            <p>
+              Example: Sample mean monthly spending is ₹100, sample standard
+              deviation is ₹20, and sample size is 100.
+            </p>
+            <p>Standard error = 20 / √100 = 2.</p>
+            <p>Approximate interval = 100 ± 1.96 × 2 = [96.08, 103.92].</p>
+            <p>
+              This is an approximate large-sample interval. A t-interval is
+              generally used when population standard deviation is unknown,
+              especially for smaller samples.
+            </p>
+            <div class="callout">
+              <b>Business example:</b> Estimate average customer satisfaction
+              from a sample and report uncertainty rather than only one number.
+            </div>
+          </details>
+
+          <details>
+            <summary>1.12 Hypothesis Testing and P-values</summary>
+            <p>
+              Hypothesis testing evaluates evidence against a null hypothesis.
+            </p>
+            <ul>
+              <li>
+                <b>Null hypothesis (H0):</b> Usually represents no difference or
+                no effect.
+              </li>
+              <li>
+                <b>Alternative hypothesis (H1):</b> Represents a difference or
+                effect.
+              </li>
+            </ul>
+            <p>
+              Example: A company introduces a new customer retention campaign.
+            </p>
+            <ul>
+              <li>H0: The campaign does not change churn rate.</li>
+              <li>H1: The campaign changes churn rate.</li>
+            </ul>
+            <p>
+              A p-value is the probability, assuming the null hypothesis and
+              test assumptions are true, of observing a test statistic at least
+              as extreme as the one obtained.
+            </p>
+            <p>
+              If p = 0.03 and significance level α = 0.05, the result is
+              statistically significant under the test's assumptions, so we
+              reject H0.
+            </p>
+            <div class="warning">
+              A p-value is NOT the probability that the null hypothesis is true.
+              Statistical significance does not automatically mean practical or
+              business significance.
+            </div>
+          </details>
+
+          <details>
+            <summary>1.13 Z-test and t-test</summary>
+            <p>These tests compare means under different assumptions.</p>
+            <table>
+              <tr>
+                <th>Test</th>
+                <th>Typical use</th>
+              </tr>
+              <tr>
+                <td>One-sample t-test</td>
+                <td>
+                  Compare a sample mean with a reference value when population
+                  standard deviation is unknown.
+                </td>
+              </tr>
+              <tr>
+                <td>Independent t-test</td>
+                <td>Compare means of two independent groups.</td>
+              </tr>
+              <tr>
+                <td>Paired t-test</td>
+                <td>
+                  Compare measurements from the same subjects before and after.
+                </td>
+              </tr>
+              <tr>
+                <td>Z-test</td>
+                <td>
+                  Mean test when population standard deviation is known or under
+                  suitable large-sample conditions.
+                </td>
+              </tr>
+            </table>
+            <pre><code>from scipy.stats import ttest_ind
+
+control = [10, 12, 11, 13, 12]
+treatment = [8, 9, 10, 8, 9]
+
+stat, p = ttest_ind(control, treatment, equal_var=False)
+
+print("Statistic:", stat)
+print("P-value:", p)</code></pre>
+            <p>
+              Welch's independent t-test is often a sensible default when equal
+              group variances cannot be assumed.
+            </p>
+          </details>
+
+          <details>
+            <summary>1.14 Chi-square Test</summary>
+            <p>
+              The chi-square test of independence checks whether two categorical
+              variables are associated.
+            </p>
+            <p>Example: Is churn associated with contract type?</p>
+            <pre><code>import pandas as pd
+from scipy.stats import chi2_contingency
+
+table = pd.crosstab(df["Contract"], df["Churn"])
+
+chi2, p, dof, expected = chi2_contingency(table)
+
+print(table)
+print("Chi-square:", chi2)
+print("P-value:", p)</code></pre>
+            <p>H0: Contract type and churn are independent.</p>
+            <p>H1: They are associated.</p>
+            <p>
+              Check expected cell counts and consider an exact test or other
+              methods when sample sizes are too small for the approximation.
+            </p>
+          </details>
+
+          <details>
+            <summary>1.15 ANOVA</summary>
+            <p>
+              Analysis of Variance (ANOVA) tests whether three or more group
+              means differ beyond what would be expected from within-group
+              variation.
+            </p>
+            <p>
+              Example: Compare average monthly charges across month-to-month,
+              one-year and two-year contract groups.
+            </p>
+            <pre><code>from scipy.stats import f_oneway
+
+groups = [
+    group["MonthlyCharges"].dropna().values
+    for _, group in df.groupby("Contract")
+]
+
+stat, p = f_oneway(*groups)
+print("F-statistic:", stat)
+print("P-value:", p)</code></pre>
+            <p>H0: All population group means are equal.</p>
+            <p>
+              A significant result says at least one mean differs; it does not
+              tell you which groups differ. Post-hoc comparisons can identify
+              differences.
+            </p>
+          </details>
+
+          <div class="success">
+            <b>Statistics checklist:</b> Be able to explain distributions,
+            sampling, confidence intervals, hypothesis testing, correlation and
+            the difference between statistical and practical significance.
+          </div>
+        </section>
+
+        <!-- PREPROCESSING -->
+        <section id="preprocessing">
+          <h2>2. Data Preprocessing and Exploratory Data Analysis</h2>
+          <span class="tag">Critical</span>
+          <p>
+            Raw data is rarely ready for machine learning. Preprocessing
+            identifies data quality problems, transforms features and prepares
+            valid training and evaluation datasets.
+          </p>
+
+          <details open>
+            <summary>
+              2.1 Dataset Understanding: Rows, Columns, Features and Target
+            </summary>
+            <ul>
+              <li>Row: One observation, such as one customer.</li>
+              <li>Column: One attribute, such as tenure.</li>
+              <li>Feature (X): Input used to make a prediction.</li>
+              <li>Target (y): Value the model is trying to predict.</li>
+            </ul>
+            <pre><code>import pandas as pd
+
+df = pd.read_csv("WA_Fn-UseC_-Telco-Customer-Churn.csv")
+
+print(df.shape)
+print(df.head())
+print(df.info())
+print(df.describe(include="all"))</code></pre>
+            <p>
+              For churn prediction, X contains customer attributes and y is
+              Churn. The customer ID is generally an identifier rather than a
+              useful feature.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              2.2 Data Types: Numerical, Categorical, Ordinal and Nominal
+            </summary>
+            <table>
+              <tr>
+                <th>Type</th>
+                <th>Meaning</th>
+                <th>Example</th>
+              </tr>
+              <tr>
+                <td>Continuous numerical</td>
+                <td>Can take a range of values</td>
+                <td>Monthly charges</td>
+              </tr>
+              <tr>
+                <td>Discrete numerical</td>
+                <td>Countable values</td>
+                <td>Number of support calls</td>
+              </tr>
+              <tr>
+                <td>Nominal categorical</td>
+                <td>Categories without order</td>
+                <td>Payment method</td>
+              </tr>
+              <tr>
+                <td>Ordinal categorical</td>
+                <td>Categories with meaningful order</td>
+                <td>Low, medium, high</td>
+              </tr>
+              <tr>
+                <td>Binary</td>
+                <td>Two possible categories</td>
+                <td>Yes / No</td>
+              </tr>
+            </table>
+            <p>
+              A numeric storage type does not necessarily mean a feature is
+              truly quantitative. SeniorCitizen may be stored as 0 and 1 but
+              represents a binary category.
+            </p>
+            <pre><code>numeric = df.select_dtypes(include="number").columns
+categorical = df.select_dtypes(include=["object", "category"]).columns
+
+print(numeric)
+print(categorical)</code></pre>
+          </details>
+
+          <details>
+            <summary>
+              2.3 Data Quality: Missing Values, Duplicates and Inconsistencies
+            </summary>
+            <p>
+              Common data quality problems include missing values, duplicate
+              records, invalid values, inconsistent spelling and unexpected data
+              types.
+            </p>
+            <pre><code>print(df.isna().sum())
+print(df.duplicated().sum())
+print(df.dtypes)
+
+# Check unique values
+for col in df.select_dtypes(include="object"):
+    print(col, df[col].unique()[:10])</code></pre>
+            <p>
+              In the Telco dataset, TotalCharges may contain blank strings.
+              Convert them into missing values:
+            </p>
+            <pre><code>df["TotalCharges"] = pd.to_numeric(
+    df["TotalCharges"], errors="coerce"
+)
+
+print(df["TotalCharges"].isna().sum())</code></pre>
+          </details>
+
+          <details>
+            <summary>2.4 Missing Value Treatment and Imputation</summary>
+            <p>Imputation replaces missing values using a chosen strategy.</p>
+            <table>
+              <tr>
+                <th>Method</th>
+                <th>Use</th>
+                <th>Risk</th>
+              </tr>
+              <tr>
+                <td>Mean</td>
+                <td>Numerical data without severe skew</td>
+                <td>Sensitive to outliers</td>
+              </tr>
+              <tr>
+                <td>Median</td>
+                <td>Skewed numerical data</td>
+                <td>May hide informative missingness</td>
+              </tr>
+              <tr>
+                <td>Mode</td>
+                <td>Categorical features</td>
+                <td>Can overrepresent common category</td>
+              </tr>
+              <tr>
+                <td>Constant</td>
+                <td>Missing category or domain-specific default</td>
+                <td>May introduce artificial patterns</td>
+              </tr>
+              <tr>
+                <td>Model-based</td>
+                <td>More complex missingness</td>
+                <td>Can add complexity and leakage risk</td>
+              </tr>
+            </table>
+            <pre><code>from sklearn.impute import SimpleImputer
+
+numeric_imputer = SimpleImputer(strategy="median")
+categorical_imputer = SimpleImputer(strategy="most_frequent")
+
+X_num = numeric_imputer.fit_transform(X_numeric)
+X_cat = categorical_imputer.fit_transform(X_categorical)</code></pre>
+            <p>
+              Fit imputers on training data only. Consider adding a missingness
+              indicator when the fact that a value is missing may itself carry
+              information.
+            </p>
+          </details>
+
+          <details>
+            <summary>2.5 Outlier Detection: IQR and Z-score</summary>
+            <p>
+              An outlier is an observation unusually far from the rest of the
+              data. It may be a data error or a genuine rare event.
+            </p>
+            <div class="formula">
+              Lower fence = Q1 − 1.5 × IQR<br />
+              Upper fence = Q3 + 1.5 × IQR
+            </div>
+            <pre><code>Q1 = df["MonthlyCharges"].quantile(0.25)
+Q3 = df["MonthlyCharges"].quantile(0.75)
+IQR = Q3 - Q1
+
+outliers = df[
+    (df["MonthlyCharges"] < Q1 - 1.5 * IQR) |
+    (df["MonthlyCharges"] > Q3 + 1.5 * IQR)
+]</code></pre>
+            <p>
+              Z-score measures how many standard deviations a value is from the
+              mean:
+            </p>
+            <div class="formula">Z = (x − μ) / σ</div>
+            <p>
+              A common heuristic flags absolute Z-scores above 3, but this is
+              not a universal rule, especially for skewed distributions.
+            </p>
+            <div class="warning">
+              Do not automatically delete outliers. A very high-value customer
+              may be legitimate and commercially important.
+            </div>
+          </details>
+
+          <details>
+            <summary>2.6 Data Visualization and Distribution Analysis</summary>
+            <p>
+              Visualization helps discover distributions, relationships, unusual
+              observations and class imbalance.
+            </p>
+            <pre><code>import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.histplot(df["MonthlyCharges"], kde=True)
+plt.title("Monthly Charges Distribution")
+plt.show()
+
+sns.boxplot(x=df["MonthlyCharges"])
+plt.show()
+
+sns.scatterplot(
+    data=df, x="tenure", y="TotalCharges", hue="Churn"
+)
+plt.show()</code></pre>
+            <table>
+              <tr>
+                <th>Chart</th>
+                <th>Purpose</th>
+              </tr>
+              <tr>
+                <td>Histogram</td>
+                <td>Distribution of numerical data</td>
+              </tr>
+              <tr>
+                <td>Boxplot</td>
+                <td>Median, quartiles and potential outliers</td>
+              </tr>
+              <tr>
+                <td>Scatterplot</td>
+                <td>Relationship between two numerical features</td>
+              </tr>
+              <tr>
+                <td>Bar chart</td>
+                <td>Frequency of categories</td>
+              </tr>
+              <tr>
+                <td>Heatmap</td>
+                <td>Visualize a matrix, often correlations</td>
+              </tr>
+            </table>
+          </details>
+
+          <details>
+            <summary>2.7 Correlation Matrix and Heatmap</summary>
+            <p>
+              A correlation matrix contains pairwise correlation coefficients
+              between numerical features. It can help identify redundant or
+              related features.
+            </p>
+            <pre><code>corr = df.select_dtypes(include="number").corr()
+
+sns.heatmap(corr, annot=True, cmap="coolwarm", center=0)
+plt.title("Feature Correlation Matrix")
+plt.show()</code></pre>
+            <p>
+              High correlation may indicate multicollinearity in linear models.
+              It does not automatically mean one feature should be removed.
+            </p>
+          </details>
+
+          <details>
+            <summary>2.8 Categorical Analysis and Cross-tabulation</summary>
+            <p>
+              Analyze category frequencies and how categories relate to the
+              target.
+            </p>
+            <pre><code>print(df["Contract"].value_counts())
+print(df["Churn"].value_counts(normalize=True) * 100)
+
+table = pd.crosstab(
+    df["Contract"], df["Churn"], normalize="index"
+) * 100
+
+print(table)</code></pre>
+            <p>
+              Normalize by index to calculate churn percentages within each
+              contract type. This is more informative than comparing raw counts
+              when group sizes differ.
+            </p>
+          </details>
+
+          <details>
+            <summary>2.9 Train, Validation and Test Splitting</summary>
+            <ul>
+              <li>Training set: Used to fit model parameters.</li>
+              <li>
+                Validation set: Used to compare models and tune hyperparameters.
+              </li>
+              <li>
+                Test set: Used for a final, unbiased estimate of performance.
+              </li>
+            </ul>
+            <p>
+              Example split: 70% train, 15% validation, 15% test. The exact
+              split depends on dataset size and problem type.
+            </p>
+            <pre><code>from sklearn.model_selection import train_test_split
+
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X, y, test_size=0.30, random_state=42, stratify=y
+)
+
+X_val, X_test, y_val, y_test = train_test_split(
+    X_temp, y_temp, test_size=0.50,
+    random_state=42, stratify=y_temp
+)</code></pre>
+            <p>
+              For time-dependent data, use chronological splits instead of
+              random splits to avoid training on the future.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              2.10 Feature Scaling: Normalization and Standardization
+            </summary>
+            <p>
+              Scaling transforms numerical features onto comparable scales. This
+              is important for distance-based algorithms, PCA, SVM and many
+              gradient-based models.
+            </p>
+            <h4>Min-Max scaling</h4>
+            <div class="formula">Xscaled = (X − Xmin) / (Xmax − Xmin)</div>
+            <p>
+              For a value of 30 when the minimum is 10 and maximum is 50: (30 −
+              10) / (50 − 10) = 0.5.
+            </p>
+            <h4>Standardization</h4>
+            <div class="formula">Z = (X − μ) / σ</div>
+            <p>
+              A value 70 with mean 50 and standard deviation 10 has Z-score 2.
+            </p>
+            <h4>Robust scaling</h4>
+            <div class="formula">Xscaled = (X − Median) / IQR</div>
+            <pre><code>from sklearn.preprocessing import (
+    StandardScaler, MinMaxScaler, RobustScaler
+)
+
+standard = StandardScaler()
+X_standard = standard.fit_transform(X)
+
+minmax = MinMaxScaler()
+X_minmax = minmax.fit_transform(X)
+
+robust = RobustScaler()
+X_robust = robust.fit_transform(X)</code></pre>
+            <table>
+              <tr>
+                <th>Algorithm</th>
+                <th>Scaling?</th>
+              </tr>
+              <tr>
+                <td>KNN, K-Means</td>
+                <td>Important</td>
+              </tr>
+              <tr>
+                <td>SVM</td>
+                <td>Usually important</td>
+              </tr>
+              <tr>
+                <td>PCA</td>
+                <td>Usually standardize first</td>
+              </tr>
+              <tr>
+                <td>Logistic / Linear regression</td>
+                <td>Helpful, especially with regularization</td>
+              </tr>
+              <tr>
+                <td>Decision trees / Random Forest</td>
+                <td>Generally unnecessary</td>
+              </tr>
+            </table>
+          </details>
+
+          <details>
+            <summary>2.11 Encoding Categorical Variables</summary>
+            <p>
+              Most ML algorithms require numerical inputs. Encoding converts
+              categories into numeric representations.
+            </p>
+            <h4>One-hot encoding</h4>
+            <p>Creates a binary column for each category.</p>
+            <p>
+              Contract = [Monthly, Yearly, TwoYear] becomes three indicator
+              columns.
+            </p>
+            <pre><code>import pandas as pd
+
+encoded = pd.get_dummies(
+    df["Contract"], prefix="Contract", dtype=int
+)
+print(encoded.head())</code></pre>
+            <h4>Ordinal encoding</h4>
+            <p>
+              Maps ordered categories to numbers, for example Low=0, Medium=1,
+              High=2. Use only when the ordering is meaningful.
+            </p>
+            <h4>Label encoding</h4>
+            <p>
+              Often used for target labels. Avoid assigning arbitrary numeric
+              meaning to nominal input categories in models that interpret
+              magnitude.
+            </p>
+          </details>
+
+          <details>
+            <summary>2.12 Imbalanced Data, Class Weights and SMOTE</summary>
+            <p>
+              Class imbalance occurs when one class has far more examples than
+              another. In churn data, non-churners are more numerous than
+              churners.
+            </p>
+            <p>
+              A model predicting "No Churn" for everyone may achieve deceptively
+              high accuracy while detecting no churners.
+            </p>
+            <h4>Strategies</h4>
+            <ul>
+              <li>
+                Use precision, recall, F1 and PR-AUC instead of accuracy alone.
+              </li>
+              <li>Adjust the decision threshold.</li>
+              <li>Use class weights.</li>
+              <li>Oversample the minority class.</li>
+              <li>Undersample the majority class.</li>
+              <li>Use SMOTE when suitable.</li>
+            </ul>
+            <pre><code>from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression(class_weight="balanced")
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              SMOTE creates synthetic minority examples based on nearest
+              neighbors.
+            </p>
+            <pre><code>from imblearn.over_sampling import SMOTE
+
+smote = SMOTE(random_state=42)
+X_resampled, y_resampled = smote.fit_resample(
+    X_train, y_train
+)</code></pre>
+            <div class="warning">
+              Apply SMOTE only to training data, never before the train/test
+              split. In cross-validation, resampling belongs inside each
+              training fold, usually via an imbalanced-learn pipeline.
+            </div>
+          </details>
+
+          <details>
+            <summary>2.13 Data Leakage and Prevention</summary>
+            <p>
+              Data leakage occurs when training uses information that would not
+              legitimately be available at prediction time.
+            </p>
+            <p>
+              Example: A churn model uses a column recorded only after the
+              customer has already cancelled. The model appears excellent but
+              cannot be used for early prediction.
+            </p>
+            <p>Other leakage examples:</p>
+            <ul>
+              <li>Scaling the entire dataset before splitting.</li>
+              <li>Imputing with statistics from test data.</li>
+              <li>Using future observations to predict the past.</li>
+              <li>Performing feature selection using test labels.</li>
+              <li>Applying SMOTE before splitting.</li>
+            </ul>
+            <p>
+              Prevention: split first, fit transformations on training data, and
+              apply the fitted transformations to validation/test data.
+            </p>
+          </details>
+
+          <details>
+            <summary>2.14 Scikit-learn Pipeline and ColumnTransformer</summary>
+            <p>
+              A pipeline chains preprocessing and model training so that the
+              same operations are applied consistently.
+            </p>
+            <pre><code>from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+
+numeric_features = ["tenure", "MonthlyCharges", "TotalCharges"]
+categorical_features = ["Contract", "PaymentMethod"]
+
+numeric_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler())
+])
+
+categorical_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(handle_unknown="ignore"))
+])
+
+preprocessor = ColumnTransformer([
+    ("num", numeric_pipeline, numeric_features),
+    ("cat", categorical_pipeline, categorical_features)
+])
+
+model = Pipeline([
+    ("preprocessor", preprocessor),
+    ("classifier", LogisticRegression(max_iter=1000))
+])
+
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)</code></pre>
+            <p>
+              This example demonstrates a reusable, leakage-resistant
+              preprocessing workflow. Always ensure that the columns passed to
+              the pipeline exclude identifiers and the target.
+            </p>
+          </details>
+        </section>
+
+        <!-- FUNDAMENTALS -->
+        <section id="fundamentals">
+          <h2>3. Machine Learning Fundamentals</h2>
+          <span class="tag">Critical</span>
+
+          <details open>
+            <summary>3.1 What is Machine Learning?</summary>
+            <p>
+              Machine Learning is a field of AI in which systems learn patterns
+              from data and use those patterns to make predictions or decisions.
+            </p>
+            <table>
+              <tr>
+                <th>Traditional programming</th>
+                <th>Machine learning</th>
+              </tr>
+              <tr>
+                <td>Rules + input → output</td>
+                <td>Examples + outcomes → learned model</td>
+              </tr>
+              <tr>
+                <td>Developer writes explicit logic</td>
+                <td>Algorithm learns parameters from data</td>
+              </tr>
+            </table>
+            <p>
+              Example: Instead of manually writing hundreds of rules for
+              identifying churn, train a classifier using historical customer
+              behavior.
+            </p>
+          </details>
+
+          <details>
+            <summary>3.2 Types of Machine Learning</summary>
+            <table>
+              <tr>
+                <th>Type</th>
+                <th>Learning signal</th>
+                <th>Example</th>
+              </tr>
+              <tr>
+                <td>Supervised</td>
+                <td>Labeled examples</td>
+                <td>Predict churn</td>
+              </tr>
+              <tr>
+                <td>Unsupervised</td>
+                <td>No target labels</td>
+                <td>Customer segmentation</td>
+              </tr>
+              <tr>
+                <td>Reinforcement</td>
+                <td>Rewards and penalties</td>
+                <td>Learning a game-playing policy</td>
+              </tr>
+            </table>
+            <p>
+              Supervised learning includes regression and classification.
+              Unsupervised learning includes clustering and dimensionality
+              reduction.
+            </p>
+          </details>
+
+          <details>
+            <summary>3.3 Features, Labels, Training and Inference</summary>
+            <p>
+              X represents the input feature matrix. y represents the target
+              labels.
+            </p>
+            <pre><code>X = df[["tenure", "MonthlyCharges", "TotalCharges"]]
+y = df["Churn"]
+
+model.fit(X_train, y_train)       # Training
+predictions = model.predict(X_test) # Inference</code></pre>
+            <p>
+              Training learns a mapping from features to target. Inference uses
+              the trained mapping on new data.
+            </p>
+          </details>
+
+          <details>
+            <summary>3.4 Parameters vs Hyperparameters</summary>
+            <table>
+              <tr>
+                <th>Parameter</th>
+                <th>Hyperparameter</th>
+              </tr>
+              <tr>
+                <td>Learned from training data</td>
+                <td>Set before or during model selection</td>
+              </tr>
+              <tr>
+                <td>Linear regression coefficients</td>
+                <td>Regularization strength alpha</td>
+              </tr>
+              <tr>
+                <td>Neural network weights</td>
+                <td>Learning rate and batch size</td>
+              </tr>
+              <tr>
+                <td>Tree split values</td>
+                <td>Maximum tree depth</td>
+              </tr>
+            </table>
+          </details>
+
+          <details>
+            <summary>3.5 Loss Function and Cost Function</summary>
+            <p>
+              A loss function measures prediction error. A cost or objective
+              function often aggregates loss across training examples, possibly
+              with regularization.
+            </p>
+            <div class="formula">
+              MSE = (1/n) Σ(yi − ŷi)²<br />
+              Binary cross-entropy = −[y log(p) + (1−y)log(1−p)]
+            </div>
+            <p>
+              MSE penalizes large regression errors more strongly because errors
+              are squared. Binary cross-entropy measures the quality of
+              predicted probabilities for binary classification.
+            </p>
+          </details>
+
+          <details>
+            <summary>3.6 Overfitting, Underfitting and Generalization</summary>
+            <table>
+              <tr>
+                <th>Condition</th>
+                <th>Training performance</th>
+                <th>Test performance</th>
+              </tr>
+              <tr>
+                <td>Underfitting</td>
+                <td>Poor</td>
+                <td>Poor</td>
+              </tr>
+              <tr>
+                <td>Good generalization</td>
+                <td>Good</td>
+                <td>Good</td>
+              </tr>
+              <tr>
+                <td>Overfitting</td>
+                <td>Very good</td>
+                <td>Poor</td>
+              </tr>
+            </table>
+            <p>
+              Overfitting occurs when a model learns noise or overly specific
+              patterns. Underfitting occurs when the model is too simple or
+              insufficiently trained.
+            </p>
+            <p>
+              Ways to reduce overfitting: more representative data,
+              regularization, simpler models, feature selection,
+              cross-validation, early stopping and suitable data augmentation.
+            </p>
+          </details>
+
+          <details>
+            <summary>3.7 Bias-Variance Tradeoff</summary>
+            <p>
+              Bias is error from overly restrictive assumptions. Variance is
+              sensitivity to changes in the training data.
+            </p>
+            <ul>
+              <li>High bias: model is too simple and misses patterns.</li>
+              <li>
+                High variance: model changes substantially across training
+                samples.
+              </li>
+            </ul>
+            <p>The goal is to balance model complexity and generalization.</p>
+          </details>
+
+          <details>
+            <summary>3.8 Regularization: L1 and L2</summary>
+            <p>
+              Regularization adds a penalty to the training objective to
+              discourage unnecessarily complex parameter values.
+            </p>
+            <div class="formula">
+              L1 objective = Loss + λ Σ|wᵢ|<br />
+              L2 objective = Loss + λ Σwᵢ²
+            </div>
+            <p>
+              L1 can drive some coefficients to exactly zero. L2 generally
+              shrinks coefficients smoothly toward zero.
+            </p>
+            <p>Elastic Net combines L1 and L2 penalties.</p>
+          </details>
+
+          <details>
+            <summary>3.9 Cross-validation</summary>
+            <p>
+              K-fold cross-validation divides training data into K folds. Each
+              fold is used once for validation while the others train the model.
+            </p>
+            <p>
+              For five-fold CV, the model is trained five times. The five
+              validation scores are summarized, often using their mean and
+              standard deviation.
+            </p>
+            <pre><code>from sklearn.model_selection import cross_val_score
+from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier(random_state=42)
+
+scores = cross_val_score(
+    model, X_train, y_train,
+    cv=5, scoring="f1"
+)
+
+print(scores)
+print(scores.mean())</code></pre>
+            <p>
+              Use StratifiedKFold for classification when preserving class
+              proportions matters. Use time-aware validation for temporal data.
+            </p>
+          </details>
+        </section>
+
+        <!-- REGRESSION -->
+        <section id="regression">
+          <h2>4. Supervised Learning — Regression</h2>
+          <p>
+            Regression predicts a continuous numerical target, such as house
+            price, revenue, delivery time or customer lifetime value.
+          </p>
+
+          <details open>
+            <summary>4.1 Simple Linear Regression</summary>
+            <p>
+              Models a linear relationship between one feature and a numerical
+              target.
+            </p>
+            <div class="formula">ŷ = β₀ + β₁x</div>
+            <p>β₀ is the intercept and β₁ is the slope.</p>
+            <p>
+              Example: If predicted spending = 100 + 20 × tenure, a customer
+              with tenure 5 has predicted spending of 200 units.
+            </p>
+            <pre><code>from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+
+print(model.coef_)
+print(model.intercept_)</code></pre>
+            <p>
+              Ordinary least squares estimates coefficients by minimizing the
+              sum of squared residuals.
+            </p>
+          </details>
+
+          <details>
+            <summary>4.2 Multiple Linear Regression</summary>
+            <p>Uses several features to predict a numerical target.</p>
+            <div class="formula">ŷ = β₀ + β₁x₁ + β₂x₂ + ... + βpxp</div>
+            <p>
+              Example: Predict customer lifetime value using tenure, monthly
+              charges, support usage and service subscriptions.
+            </p>
+            <p>
+              Prerequisites: matrix operations, correlation and residual
+              analysis.
+            </p>
+          </details>
+
+          <details>
+            <summary>4.3 Ordinary Least Squares and Residuals</summary>
+            <p>
+              A residual is the difference between an observed value and its
+              prediction.
+            </p>
+            <div class="formula">Residual = y − ŷ</div>
+            <p>
+              OLS chooses coefficients to minimize the sum of squared residuals.
+            </p>
+            <p>
+              Residual plots can reveal non-linearity, heteroscedasticity or
+              unusual observations.
+            </p>
+          </details>
+
+          <details>
+            <summary>4.4 Polynomial Regression</summary>
+            <p>
+              Polynomial regression adds powers of features to represent curved
+              relationships while remaining linear in its coefficients.
+            </p>
+            <div class="formula">ŷ = β₀ + β₁x + β₂x² + ... + βdxᵈ</div>
+            <pre><code>from sklearn.preprocessing import PolynomialFeatures
+from sklearn.pipeline import make_pipeline
+from sklearn.linear_model import LinearRegression
+
+model = make_pipeline(
+    PolynomialFeatures(degree=2, include_bias=False),
+    LinearRegression()
+)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              Higher polynomial degrees can overfit, so compare performance
+              using validation data.
+            </p>
+          </details>
+
+          <details>
+            <summary>4.5 Ridge Regression — L2 Regularization</summary>
+            <p>
+              Ridge regression adds a squared-coefficient penalty to linear
+              regression.
+            </p>
+            <div class="formula">Objective = RSS + α Σβᵢ²</div>
+            <pre><code>from sklearn.linear_model import Ridge
+
+model = Ridge(alpha=1.0)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              Ridge is useful when predictors are correlated or when reducing
+              coefficient magnitudes improves generalization. Scaling is
+              important because the penalty operates on coefficient values.
+            </p>
+          </details>
+
+          <details>
+            <summary>4.6 Lasso Regression — L1 Regularization</summary>
+            <p>Lasso adds the absolute value of coefficients as a penalty.</p>
+            <div class="formula">Objective = RSS + α Σ|βᵢ|</div>
+            <pre><code>from sklearn.linear_model import Lasso
+
+model = Lasso(alpha=0.1)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              Lasso can set some coefficients exactly to zero, which can perform
+              a form of feature selection. With highly correlated features,
+              selection may be unstable.
+            </p>
+          </details>
+
+          <details>
+            <summary>4.7 Elastic Net</summary>
+            <p>Elastic Net combines L1 and L2 regularization.</p>
+            <p>
+              It can be useful when many predictors are correlated and a sparse
+              solution is desired.
+            </p>
+            <pre><code>from sklearn.linear_model import ElasticNet
+
+model = ElasticNet(alpha=0.1, l1_ratio=0.5)
+model.fit(X_train, y_train)</code></pre>
+          </details>
+
+          <details>
+            <summary>4.8 Decision Tree Regression</summary>
+            <p>
+              A decision tree splits feature space into regions and predicts a
+              constant value, often the mean target value, within each leaf.
+            </p>
+            <p>
+              Example: Split customers by tenure and monthly charges to estimate
+              their future spending.
+            </p>
+            <pre><code>from sklearn.tree import DecisionTreeRegressor
+
+model = DecisionTreeRegressor(
+    max_depth=5,
+    min_samples_leaf=10,
+    random_state=42
+)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              Trees can model non-linear relationships but deep trees may
+              overfit.
+            </p>
+          </details>
+
+          <details>
+            <summary>4.9 Random Forest Regression</summary>
+            <p>
+              Random Forest trains multiple decision trees using bootstrap
+              samples and random feature subsets, then averages their
+              predictions.
+            </p>
+            <pre><code>from sklearn.ensemble import RandomForestRegressor
+
+model = RandomForestRegressor(
+    n_estimators=200,
+    max_depth=10,
+    random_state=42
+)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              It generally reduces the variance of an individual decision tree.
+              It is robust and can capture non-linear patterns, but is less
+              directly interpretable than a small tree.
+            </p>
+          </details>
+
+          <details>
+            <summary>4.10 Gradient Boosting Regression</summary>
+            <p>
+              Gradient boosting builds models sequentially. Each new model
+              improves the current ensemble by following the gradient of a loss
+              function.
+            </p>
+            <p>Conceptually, later trees focus on reducing remaining errors.</p>
+            <pre><code>from sklearn.ensemble import GradientBoostingRegressor
+
+model = GradientBoostingRegressor(
+    n_estimators=100,
+    learning_rate=0.05,
+    max_depth=3,
+    random_state=42
+)
+model.fit(X_train, y_train)</code></pre>
+          </details>
+
+          <details>
+            <summary>4.11 XGBoost, LightGBM and CatBoost</summary>
+            <table>
+              <tr>
+                <th>Library</th>
+                <th>Key characteristics</th>
+              </tr>
+              <tr>
+                <td>XGBoost</td>
+                <td>
+                  Regularized gradient boosting, efficient tree construction.
+                </td>
+              </tr>
+              <tr>
+                <td>LightGBM</td>
+                <td>Histogram-based learning and leaf-wise tree growth.</td>
+              </tr>
+              <tr>
+                <td>CatBoost</td>
+                <td>
+                  Strong categorical-feature handling and ordered boosting
+                  techniques.
+                </td>
+              </tr>
+            </table>
+            <p>
+              These libraries are widely used for structured/tabular datasets.
+              They require careful validation and tuning; they are not
+              automatically better than every other algorithm.
+            </p>
+            <pre><code># XGBoost example
+from xgboost import XGBRegressor
+
+model = XGBRegressor(
+    n_estimators=200,
+    learning_rate=0.05,
+    max_depth=4
+)
+model.fit(X_train, y_train)</code></pre>
+          </details>
+
+          <details>
+            <summary>4.12 Support Vector Regression (SVR)</summary>
+            <p>
+              SVR fits a function while tolerating errors inside an epsilon
+              tube. It can use kernels to model non-linear relationships.
+            </p>
+            <p>
+              Prerequisites: margins, distance, kernels and feature scaling.
+            </p>
+            <pre><code>from sklearn.svm import SVR
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+model = make_pipeline(
+    StandardScaler(),
+    SVR(kernel="rbf", C=10, epsilon=0.1)
+)
+model.fit(X_train, y_train)</code></pre>
+          </details>
+
+          <details>
+            <summary>4.13 KNN Regression</summary>
+            <p>
+              KNN regression predicts using the average target of nearby
+              training observations.
+            </p>
+            <pre><code>from sklearn.neighbors import KNeighborsRegressor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+model = make_pipeline(
+    StandardScaler(),
+    KNeighborsRegressor(n_neighbors=5)
+)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              Scaling matters because distance calculations are sensitive to
+              feature magnitude. Prediction can be expensive on large datasets.
+            </p>
+          </details>
+
+          <details>
+            <summary>4.14 Regression Assumptions and Diagnostics</summary>
+            <ul>
+              <li>
+                Linearity in model parameters for ordinary linear regression.
+              </li>
+              <li>Independent errors for standard inference.</li>
+              <li>
+                Constant error variance (homoscedasticity) for classical
+                inference.
+              </li>
+              <li>
+                Residual normality is relevant for some small-sample inference,
+                not a requirement for every predictive use of linear regression.
+              </li>
+              <li>
+                Low multicollinearity is helpful for stable coefficient
+                interpretation.
+              </li>
+            </ul>
+            <p>
+              <b>Heteroscedasticity:</b> Error variance changes across fitted
+              values or predictors.
+            </p>
+            <p>
+              <b>Multicollinearity:</b> Predictors are strongly related to each
+              other. It can make coefficients unstable even when predictions
+              remain useful.
+            </p>
+          </details>
+        </section>
+
+        <!-- CLASSIFICATION -->
+        <section id="classification">
+          <h2>5. Supervised Learning — Classification</h2>
+          <p>
+            Classification predicts a discrete class, such as churn/no churn,
+            fraud/not fraud or positive/negative diagnosis.
+          </p>
+
+          <details open>
+            <summary>5.1 Logistic Regression</summary>
+            <p>
+              Logistic regression models the probability of a class using the
+              sigmoid function.
+            </p>
+            <div class="formula">
+              z = β₀ + β₁x₁ + ... + βpxp<br />
+              P(y=1|x) = 1 / (1 + e⁻ᶻ)
+            </div>
+            <p>
+              The sigmoid maps any real-valued score into a probability between
+              0 and 1.
+            </p>
+            <p>
+              Example: If predicted churn probability is 0.8 and the decision
+              threshold is 0.5, predict churn.
+            </p>
+            <pre><code>from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression(max_iter=1000)
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+probabilities = model.predict_proba(X_test)[:, 1]</code></pre>
+            <p>
+              Logistic regression is a strong baseline for binary
+              classification. It produces interpretable coefficients and usually
+              benefits from scaling.
+            </p>
+          </details>
+
+          <details>
+            <summary>5.2 K-Nearest Neighbors Classifier</summary>
+            <p>
+              KNN predicts a class using the labels of the K nearest training
+              observations.
+            </p>
+            <p>
+              For K=5, if four of the five nearest customers churned, majority
+              voting predicts churn.
+            </p>
+            <pre><code>from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+model = make_pipeline(
+    StandardScaler(),
+    KNeighborsClassifier(n_neighbors=5)
+)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              Important concepts: Euclidean distance, Manhattan distance, choice
+              of K, scaling and the curse of dimensionality.
+            </p>
+          </details>
+
+          <details>
+            <summary>5.3 Naive Bayes</summary>
+            <p>
+              Naive Bayes uses Bayes' theorem and assumes features are
+              conditionally independent given the class.
+            </p>
+            <div class="formula">P(C|X) ∝ P(X|C)P(C)</div>
+            <p>
+              Example: Estimate whether a message is spam using word
+              frequencies. Variants include Gaussian, Multinomial and Bernoulli
+              Naive Bayes.
+            </p>
+            <pre><code>from sklearn.naive_bayes import GaussianNB
+
+model = GaussianNB()
+model.fit(X_train, y_train)</code></pre>
+          </details>
+
+          <details>
+            <summary>5.4 Decision Tree Classifier, Entropy and Gini</summary>
+            <p>
+              A decision tree repeatedly splits the data into groups that are
+              more homogeneous with respect to the target.
+            </p>
+            <div class="formula">
+              Gini = 1 − Σpᵢ²<br />
+              Entropy = −Σpᵢ log₂(pᵢ)
+            </div>
+            <p>
+              For a binary node with 50% positive and 50% negative examples,
+              Gini impurity is 0.5 and entropy is 1 bit.
+            </p>
+            <pre><code>from sklearn.tree import DecisionTreeClassifier
+
+model = DecisionTreeClassifier(
+    max_depth=5,
+    min_samples_leaf=10,
+    criterion="gini",
+    random_state=42
+)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              A pure node has impurity zero. Trees are interpretable but can
+              overfit if allowed to grow without constraints.
+            </p>
+          </details>
+
+          <details>
+            <summary>5.5 Random Forest Classifier</summary>
+            <p>
+              Random Forest combines many decision trees trained on bootstrap
+              samples with random feature selection.
+            </p>
+            <pre><code>from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier(
+    n_estimators=300,
+    max_depth=12,
+    min_samples_leaf=5,
+    class_weight="balanced",
+    random_state=42
+)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              It can capture complex interactions and often works well on
+              tabular data. It is generally less interpretable than one small
+              tree.
+            </p>
+          </details>
+
+          <details>
+            <summary>5.6 Support Vector Machine (SVM)</summary>
+            <p>
+              SVM seeks a decision boundary with a large margin between classes.
+              Kernel functions allow non-linear boundaries.
+            </p>
+            <ul>
+              <li>Linear kernel: linear decision boundary.</li>
+              <li>RBF kernel: flexible non-linear boundary.</li>
+              <li>Polynomial kernel: polynomial interactions.</li>
+            </ul>
+            <pre><code>from sklearn.svm import SVC
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+model = make_pipeline(
+    StandardScaler(),
+    SVC(kernel="rbf", C=1, probability=True)
+)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              Scaling is important. SVM can become expensive for large datasets.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              5.7 Gradient Boosting, XGBoost, LightGBM and CatBoost Classifiers
+            </summary>
+            <p>
+              These algorithms build ensembles of trees sequentially to reduce a
+              differentiable objective.
+            </p>
+            <pre><code>from sklearn.ensemble import HistGradientBoostingClassifier
+
+model = HistGradientBoostingClassifier(
+    max_iter=150,
+    learning_rate=0.08,
+    max_leaf_nodes=15
+)
+model.fit(X_train, y_train)</code></pre>
+            <p>
+              For production tabular problems, compare these methods with
+              logistic regression and random forests using the same validation
+              strategy.
+            </p>
+          </details>
+
+          <details>
+            <summary>5.8 Linear Discriminant Analysis (LDA)</summary>
+            <p>
+              LDA finds linear combinations of features that separate classes. A
+              common formulation assumes class-conditional Gaussian
+              distributions with a shared covariance matrix.
+            </p>
+            <p>
+              It can be used for classification and supervised dimensionality
+              reduction.
+            </p>
+            <pre><code>from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+
+model = LinearDiscriminantAnalysis()
+model.fit(X_train, y_train)</code></pre>
+          </details>
+
+          <details>
+            <summary>5.9 Quadratic Discriminant Analysis (QDA)</summary>
+            <p>
+              QDA is similar to LDA but allows each class to have its own
+              covariance matrix, resulting in quadratic decision boundaries.
+            </p>
+            <p>
+              It is more flexible but requires more data to estimate class
+              covariance matrices reliably.
+            </p>
+            <pre><code>from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis
+
+model = QuadraticDiscriminantAnalysis()
+model.fit(X_train, y_train)</code></pre>
+          </details>
+
+          <details>
+            <summary>
+              5.10 Classification Types, Thresholds and Calibration
+            </summary>
+            <table>
+              <tr>
+                <th>Type</th>
+                <th>Example</th>
+              </tr>
+              <tr>
+                <td>Binary</td>
+                <td>Churn vs no churn</td>
+              </tr>
+              <tr>
+                <td>Multiclass</td>
+                <td>Predict one of several product categories</td>
+              </tr>
+              <tr>
+                <td>Multilabel</td>
+                <td>Assign several tags to one document</td>
+              </tr>
+            </table>
+            <p>
+              A classifier may output probabilities. A threshold converts
+              probabilities into class decisions.
+            </p>
+            <p>
+              Changing the threshold affects precision and recall. A lower
+              threshold usually detects more positives but can create more false
+              positives.
+            </p>
+            <p>
+              Probability calibration checks whether predicted probabilities
+              match observed frequencies. For example, among cases assigned
+              probability 0.8, roughly 80% should be positive for a
+              well-calibrated model.
+            </p>
+          </details>
+        </section>
+
+        <!-- UNSUPERVISED -->
+        <section id="unsupervised">
+          <h2>6. Unsupervised Learning</h2>
+          <p>
+            Unsupervised learning discovers structure in data without using a
+            known target label.
+          </p>
+
+          <details open>
+            <summary>6.1 K-Means Clustering</summary>
+            <p>
+              K-Means divides observations into K clusters by minimizing the
+              within-cluster sum of squared distances to centroids.
+            </p>
+            <div class="formula">Inertia = Σᵢ Σₓ∈Ci ||x − μi||²</div>
+            <p>
+              Example: Segment customers into three groups based on tenure,
+              spending and service usage.
+            </p>
+            <pre><code>from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+X_scaled = StandardScaler().fit_transform(X)
+
+model = KMeans(n_clusters=3, random_state=42, n_init=10)
+labels = model.fit_predict(X_scaled)</code></pre>
+            <p>
+              Choose K using domain knowledge, the elbow method or silhouette
+              analysis. K-Means is sensitive to scaling, outliers and
+              initialization.
+            </p>
+          </details>
+
+          <details>
+            <summary>6.2 K-Medoids</summary>
+            <p>
+              K-Medoids is similar to K-Means but uses actual observations as
+              cluster centers (medoids). It can use more general distance
+              measures and may be more robust to outliers than K-Means.
+            </p>
+            <p>
+              It is commonly implemented through packages such as
+              <code>scikit-learn-extra</code>.
+            </p>
+          </details>
+
+          <details>
+            <summary>6.3 Hierarchical Clustering</summary>
+            <p>
+              Hierarchical clustering creates a tree-like hierarchy of clusters.
+            </p>
+            <ul>
+              <li>
+                Agglomerative: Start with individual observations and merge
+                clusters.
+              </li>
+              <li>Divisive: Start with one cluster and split it.</li>
+            </ul>
+            <p>
+              Linkage methods include single, complete, average and Ward
+              linkage.
+            </p>
+            <pre><code>from sklearn.cluster import AgglomerativeClustering
+
+model = AgglomerativeClustering(n_clusters=3)
+labels = model.fit_predict(X_scaled)</code></pre>
+            <p>
+              A dendrogram helps visualize merging structure. Hierarchical
+              methods can be expensive for large datasets.
+            </p>
+          </details>
+
+          <details>
+            <summary>6.4 DBSCAN</summary>
+            <p>
+              DBSCAN groups points in dense regions and marks isolated points as
+              noise.
+            </p>
+            <ul>
+              <li>eps: Neighborhood radius.</li>
+              <li>
+                min_samples: Minimum neighborhood points for a core point.
+              </li>
+            </ul>
+            <pre><code>from sklearn.cluster import DBSCAN
+
+model = DBSCAN(eps=0.5, min_samples=5)
+labels = model.fit_predict(X_scaled)</code></pre>
+            <p>
+              Useful for discovering irregularly shaped clusters and identifying
+              noise. It struggles when cluster densities vary substantially.
+            </p>
+          </details>
+
+          <details>
+            <summary>6.5 Gaussian Mixture Models</summary>
+            <p>
+              A Gaussian Mixture Model assumes data is generated from a mixture
+              of Gaussian distributions. It assigns probabilistic cluster
+              membership.
+            </p>
+            <pre><code>from sklearn.mixture import GaussianMixture
+
+model = GaussianMixture(n_components=3, random_state=42)
+model.fit(X_scaled)
+
+labels = model.predict(X_scaled)
+probabilities = model.predict_proba(X_scaled)</code></pre>
+            <p>
+              Unlike K-Means' hard assignments, GMM can say an observation has
+              70% probability of belonging to one component and 30% to another.
+            </p>
+          </details>
+
+          <details>
+            <summary>6.6 Mean Shift and Spectral Clustering</summary>
+            <p>
+              <b>Mean Shift:</b> Finds dense regions by moving candidate centers
+              toward local density peaks using a kernel.
+            </p>
+            <p>
+              <b>Spectral Clustering:</b> Builds a similarity graph, uses
+              eigenvectors of a graph Laplacian to represent the data, then
+              clusters the resulting representation.
+            </p>
+            <pre><code>from sklearn.cluster import SpectralClustering
+
+model = SpectralClustering(
+    n_clusters=3,
+    affinity="nearest_neighbors",
+    random_state=42
+)
+labels = model.fit_predict(X_scaled)</code></pre>
+            <p>
+              Spectral clustering can discover non-convex structures but may be
+              computationally expensive.
+            </p>
+          </details>
+
+          <details>
+            <summary>6.7 PCA — Principal Component Analysis</summary>
+            <p>
+              PCA transforms correlated numerical features into new orthogonal
+              components ordered by the amount of variance they capture.
+            </p>
+            <h4>How PCA works</h4>
+            <ol>
+              <li>Standardize features when scales differ.</li>
+              <li>Calculate the covariance matrix.</li>
+              <li>Calculate eigenvalues and eigenvectors, or use SVD.</li>
+              <li>Sort components by descending eigenvalue.</li>
+              <li>Select the number of components.</li>
+              <li>Project observations into the selected component space.</li>
+            </ol>
+            <div class="formula">
+              Av = λv<br />
+              Explained variance ratio = λᵢ / Σλ
+            </div>
+            <p>
+              Suppose eigenvalues are 8 and 2. PC1 explains 80% of total
+              variance, and PC2 explains 20%.
+            </p>
+            <pre><code>from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+X_scaled = StandardScaler().fit_transform(X)
+
+pca = PCA(n_components=2)
+X_reduced = pca.fit_transform(X_scaled)
+
+print(pca.explained_variance_ratio_)
+print(pca.explained_variance_ratio_.sum())</code></pre>
+            <p>
+              PCA is useful for dimensionality reduction, visualization and
+              reducing redundancy. It is unsupervised and does not know which
+              directions best predict the target.
+            </p>
+          </details>
+
+          <details>
+            <summary>6.8 Kernel PCA</summary>
+            <p>
+              Kernel PCA uses a kernel function to perform a PCA-like
+              transformation in an implicit higher-dimensional feature space. It
+              can reveal non-linear structure.
+            </p>
+            <pre><code>from sklearn.decomposition import KernelPCA
+
+model = KernelPCA(n_components=2, kernel="rbf")
+X_reduced = model.fit_transform(X_scaled)</code></pre>
+          </details>
+
+          <details>
+            <summary>6.9 t-SNE</summary>
+            <p>
+              t-SNE maps high-dimensional data into a low-dimensional
+              representation while emphasizing local neighborhood similarity.
+            </p>
+            <p>
+              It is mainly used for visualization, not as a general-purpose
+              feature transformation for predictive models. Distances between
+              far-apart clusters may not be meaningfully comparable.
+            </p>
+            <pre><code>from sklearn.manifold import TSNE
+
+X_visual = TSNE(
+    n_components=2,
+    perplexity=30,
+    random_state=42
+).fit_transform(X_scaled)</code></pre>
+          </details>
+
+          <details>
+            <summary>6.10 UMAP</summary>
+            <p>
+              UMAP constructs a neighborhood graph and optimizes a
+              low-dimensional representation to preserve important local and
+              some global structure.
+            </p>
+            <p>
+              It is commonly used for visualization and embedding workflows.
+              Results depend on parameters and should not be interpreted as a
+              perfect map of original distances.
+            </p>
+          </details>
+
+          <details>
+            <summary>6.11 SVD and Factor Analysis</summary>
+            <p><b>Singular Value Decomposition:</b> Factorizes a matrix:</p>
+            <div class="formula">A = UΣVᵀ</div>
+            <p>
+              SVD is foundational for PCA, matrix compression and recommendation
+              systems.
+            </p>
+            <p>
+              <b>Factor Analysis:</b> Models observed features as combinations
+              of latent factors plus feature-specific noise. It is useful when
+              many observed variables may reflect a smaller number of underlying
+              concepts.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              6.12 Association Rule Learning: Apriori and FP-Growth
+            </summary>
+            <p>
+              Association rules discover items that frequently occur together.
+            </p>
+            <p>Example: Customers who buy a phone may also buy a phone case.</p>
+            <table>
+              <tr>
+                <th>Measure</th>
+                <th>Meaning</th>
+              </tr>
+              <tr>
+                <td>Support</td>
+                <td>Frequency of itemset in all transactions</td>
+              </tr>
+              <tr>
+                <td>Confidence</td>
+                <td>Frequency of B among transactions containing A</td>
+              </tr>
+              <tr>
+                <td>Lift</td>
+                <td>
+                  How much more often A and B occur together than expected under
+                  independence
+                </td>
+              </tr>
+            </table>
+            <div class="formula">
+              Support(A → B) = P(A ∩ B)<br />
+              Confidence(A → B) = P(B|A)<br />
+              Lift(A → B) = P(B|A) / P(B)
+            </div>
+            <p>
+              Apriori repeatedly generates candidate itemsets. FP-Growth uses a
+              compressed tree structure to avoid many candidate-generation
+              steps.
+            </p>
+          </details>
+        </section>
+
+        <!-- EVALUATION -->
+        <section id="evaluation">
+          <h2>7. Model Evaluation Metrics</h2>
+          <span class="tag">Critical for interviews</span>
+
+          <details open>
+            <summary>7.1 Regression Metrics: MAE, MSE, RMSE</summary>
+            <p>
+              Suppose actual values are [100, 200, 300] and predictions are
+              [110, 180, 330]. Errors are [10, -20, 30].
+            </p>
+            <div class="formula">
+              MAE = Σ|y − ŷ| / n<br />
+              MSE = Σ(y − ŷ)² / n<br />
+              RMSE = √MSE
+            </div>
+            <p>MAE = (10 + 20 + 30)/3 = 20.</p>
+            <p>MSE = (100 + 400 + 900)/3 = 466.67.</p>
+            <p>RMSE ≈ 21.60.</p>
+            <pre><code>from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
+
+print(mean_absolute_error(y_test, predictions))
+print(mean_squared_error(y_test, predictions))
+print(mean_squared_error(y_test, predictions) ** 0.5)
+print(r2_score(y_test, predictions))</code></pre>
+            <p>
+              MAE is easy to interpret. MSE and RMSE penalize large errors more
+              strongly. RMSE is expressed in the target's units.
+            </p>
+          </details>
+
+          <details>
+            <summary>7.2 R², Adjusted R² and MAPE</summary>
+            <div class="formula">
+              R² = 1 − SSres / SStot<br />
+              Adjusted R² = 1 − (1−R²)(n−1)/(n−p−1)
+            </div>
+            <p>
+              R² measures improvement relative to predicting the mean on the
+              evaluation data. It can be negative when the model performs worse
+              than that baseline.
+            </p>
+            <p>
+              Adjusted R² penalizes the number of predictors in a linear-model
+              setting.
+            </p>
+            <div class="formula">MAPE = (100/n) Σ |(y − ŷ)/y|</div>
+            <p>
+              MAPE is problematic when actual values are zero or close to zero.
+              Choose metrics that match the business problem.
+            </p>
+          </details>
+
+          <details>
+            <summary>7.3 Confusion Matrix: TP, TN, FP and FN</summary>
+            <table>
+              <tr>
+                <th></th>
+                <th>Predicted positive</th>
+                <th>Predicted negative</th>
+              </tr>
+              <tr>
+                <th>Actually positive</th>
+                <td>True Positive (TP)</td>
+                <td>False Negative (FN)</td>
+              </tr>
+              <tr>
+                <th>Actually negative</th>
+                <td>False Positive (FP)</td>
+                <td>True Negative (TN)</td>
+              </tr>
+            </table>
+            <p>For churn prediction:</p>
+            <ul>
+              <li>TP: A customer churns and the model predicts churn.</li>
+              <li>TN: A customer stays and the model predicts no churn.</li>
+              <li>FP: A customer stays but the model predicts churn.</li>
+              <li>FN: A customer churns but the model misses it.</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>
+              7.4 Accuracy, Precision, Recall, F1 and Specificity
+            </summary>
+            <div class="formula">
+              Accuracy = (TP + TN) / (TP + TN + FP + FN)<br />
+              Precision = TP / (TP + FP)<br />
+              Recall = TP / (TP + FN)<br />
+              Specificity = TN / (TN + FP)<br />
+              F1 = 2 × Precision × Recall / (Precision + Recall)
+            </div>
+            <p>Example: TP=80, FP=20, FN=20, TN=180.</p>
+            <ul>
+              <li>Accuracy = 260/300 = 86.7%.</li>
+              <li>Precision = 80/100 = 80%.</li>
+              <li>Recall = 80/100 = 80%.</li>
+              <li>Specificity = 180/200 = 90%.</li>
+              <li>F1 = 80%.</li>
+            </ul>
+            <p>
+              Recall matters when missing churners is costly. Precision matters
+              when contacting a customer unnecessarily is costly.
+            </p>
+          </details>
+
+          <details>
+            <summary>7.5 ROC Curve and ROC-AUC</summary>
+            <p>
+              The ROC curve plots true positive rate against false positive rate
+              across classification thresholds.
+            </p>
+            <div class="formula">
+              TPR = TP / (TP + FN)<br />
+              FPR = FP / (FP + TN)
+            </div>
+            <p>
+              ROC-AUC measures how well a model ranks positive examples above
+              negative examples across thresholds. A random-ranking baseline has
+              expected AUC of 0.5.
+            </p>
+            <pre><code>from sklearn.metrics import roc_auc_score, roc_curve
+
+probs = model.predict_proba(X_test)[:, 1]
+auc = roc_auc_score(y_test, probs)
+
+fpr, tpr, thresholds = roc_curve(y_test, probs)
+print("ROC-AUC:", auc)</code></pre>
+          </details>
+
+          <details>
+            <summary>7.6 Precision-Recall Curve and PR-AUC</summary>
+            <p>
+              A precision-recall curve plots precision against recall across
+              thresholds. It is especially useful when positive cases are rare.
+            </p>
+            <pre><code>from sklearn.metrics import (
+    precision_recall_curve,
+    average_precision_score
+)
+
+probs = model.predict_proba(X_test)[:, 1]
+precision, recall, thresholds = precision_recall_curve(y_test, probs)
+
+print("Average precision:",
+      average_precision_score(y_test, probs))</code></pre>
+            <p>
+              Average precision summarizes the precision-recall curve. Be aware
+              that different software packages may use different PR-AUC
+              conventions.
+            </p>
+          </details>
+
+          <details>
+            <summary>7.7 Log Loss</summary>
+            <p>
+              Log loss evaluates predicted probabilities, penalizing confident
+              incorrect predictions heavily.
+            </p>
+            <div class="formula">
+              Log Loss = −(1/n)Σ[y log(p) + (1−y)log(1−p)]
+            </div>
+            <pre><code>from sklearn.metrics import log_loss
+
+probabilities = model.predict_proba(X_test)
+print(log_loss(y_test, probabilities))</code></pre>
+          </details>
+
+          <details>
+            <summary>7.8 Validation Techniques</summary>
+            <table>
+              <tr>
+                <th>Technique</th>
+                <th>Explanation</th>
+              </tr>
+              <tr>
+                <td>Holdout</td>
+                <td>One train/validation split</td>
+              </tr>
+              <tr>
+                <td>K-Fold</td>
+                <td>Rotate through K validation folds</td>
+              </tr>
+              <tr>
+                <td>Stratified K-Fold</td>
+                <td>Preserve class proportions</td>
+              </tr>
+              <tr>
+                <td>Leave-One-Out</td>
+                <td>Each observation becomes its own validation fold</td>
+              </tr>
+              <tr>
+                <td>Time Series CV</td>
+                <td>
+                  Validate using future periods after earlier training periods
+                </td>
+              </tr>
+              <tr>
+                <td>Nested CV</td>
+                <td>Separate inner tuning from outer performance estimation</td>
+              </tr>
+            </table>
+          </details>
+        </section>
+
+        <!-- FEATURE ENGINEERING -->
+        <section id="features">
+          <h2>8. Feature Engineering and Feature Selection</h2>
+          <p>
+            Feature engineering creates useful representations from raw data.
+            Feature selection chooses a subset of features for modeling.
+          </p>
+
+          <details open>
+            <summary>8.1 Feature Engineering</summary>
+            <p>Examples using a telecom dataset:</p>
+            <ul>
+              <li>Tenure groups: New, medium, long-term.</li>
+              <li>
+                Average monthly spend: TotalCharges / tenure, where defined.
+              </li>
+              <li>Service count: Number of subscribed services.</li>
+              <li>Contract indicators: One-hot encoded contract types.</li>
+              <li>Interaction feature: Tenure × MonthlyCharges.</li>
+              <li>Date features: Month, day, weekday or elapsed time.</li>
+            </ul>
+            <pre><code>import numpy as np
+import pandas as pd
+
+df["TenureGroup"] = pd.cut(
+    df["tenure"],
+    bins=[-1, 12, 36, 100],
+    labels=["New", "Medium", "Long-term"]
+)
+
+df["AverageMonthlySpend"] = (
+    df["TotalCharges"] / df["tenure"].replace(0, np.nan)
+)</code></pre>
+            <p>
+              Feature creation must respect what would be known at prediction
+              time.
+            </p>
+          </details>
+
+          <details>
+            <summary>8.2 Binning and Discretization</summary>
+            <p>Binning converts continuous values into intervals.</p>
+            <pre><code>df["AgeGroup"] = pd.cut(
+    df["age"],
+    bins=[0, 25, 40, 60, 100],
+    labels=["Young", "Adult", "Middle", "Senior"]
+)</code></pre>
+            <p>
+              It can simplify interpretation but may discard useful numerical
+              information. Choose bins carefully.
+            </p>
+          </details>
+
+          <details>
+            <summary>8.3 Log Transformations and Polynomial Features</summary>
+            <p>
+              Log transformations can reduce right skew and compress large
+              values. They require appropriate handling of zero and negative
+              values.
+            </p>
+            <pre><code>df["LogCharges"] = np.log1p(df["TotalCharges"])</code></pre>
+            <p>
+              Polynomial features introduce powers and interactions so linear
+              models can represent non-linear relationships.
+            </p>
+            <pre><code>from sklearn.preprocessing import PolynomialFeatures
+
+poly = PolynomialFeatures(degree=2, include_bias=False)
+X_poly = poly.fit_transform(X)</code></pre>
+          </details>
+
+          <details>
+            <summary>8.4 Feature Selection: Filter Methods</summary>
+            <p>
+              Filter methods evaluate features independently of a particular
+              predictive model.
+            </p>
+            <ul>
+              <li>
+                Correlation: Identify strongly related numerical features.
+              </li>
+              <li>
+                Chi-square: Test association between categorical features and a
+                categorical target, with appropriate non-negative inputs.
+              </li>
+              <li>
+                Mutual information: Measure statistical dependence, including
+                some non-linear relationships.
+              </li>
+            </ul>
+            <pre><code>from sklearn.feature_selection import mutual_info_classif
+
+scores = mutual_info_classif(X_encoded, y, random_state=42)
+print(scores)</code></pre>
+          </details>
+
+          <details>
+            <summary>8.5 Wrapper Methods: Forward, Backward and RFE</summary>
+            <p>
+              Wrapper methods evaluate subsets of features by repeatedly
+              training a model.
+            </p>
+            <ul>
+              <li>Forward selection: Start empty and add useful features.</li>
+              <li>
+                Backward elimination: Start with all features and remove
+                features.
+              </li>
+              <li>
+                RFE: Repeatedly remove the least useful features according to a
+                model.
+              </li>
+            </ul>
+            <pre><code>from sklearn.feature_selection import RFE
+from sklearn.linear_model import LogisticRegression
+
+selector = RFE(
+    estimator=LogisticRegression(max_iter=1000),
+    n_features_to_select=5
+)
+selector.fit(X_train, y_train)</code></pre>
+            <p>
+              Feature selection must occur inside the training process or
+              cross-validation pipeline to avoid leakage.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              8.6 Embedded Methods, Permutation Importance and VIF
+            </summary>
+            <p>
+              Embedded methods select or rank features during model training.
+              Lasso and tree-based feature importance are common examples.
+            </p>
+            <p>
+              Permutation importance measures how much a model's score decreases
+              when one feature is randomly shuffled.
+            </p>
+            <pre><code>from sklearn.inspection import permutation_importance
+
+result = permutation_importance(
+    model, X_test, y_test,
+    n_repeats=10, random_state=42
+)
+
+print(result.importances_mean)</code></pre>
+            <p>
+              VIF (Variance Inflation Factor) measures how strongly a predictor
+              can be explained by the other predictors. Large values can
+              indicate multicollinearity.
+            </p>
+            <div class="warning">
+              Feature importance is not causal importance. A feature can be
+              predictive without causing the outcome.
+            </div>
+          </details>
+        </section>
+
+        <!-- ENSEMBLE -->
+        <section id="ensemble">
+          <h2>9. Ensemble Learning</h2>
+          <p>
+            Ensemble learning combines multiple models to improve performance,
+            stability or robustness.
+          </p>
+
+          <details open>
+            <summary>9.1 Bagging</summary>
+            <p>
+              Bagging trains models independently on bootstrap samples and
+              combines their predictions.
+            </p>
+            <p>
+              It mainly helps reduce variance. Random Forest is a classic
+              example.
+            </p>
+          </details>
+
+          <details>
+            <summary>9.2 Boosting</summary>
+            <p>
+              Boosting builds models sequentially. Each stage focuses on
+              improving the current ensemble's errors or objective.
+            </p>
+            <p>Examples include AdaBoost, Gradient Boosting and XGBoost.</p>
+          </details>
+
+          <details>
+            <summary>9.3 AdaBoost</summary>
+            <p>
+              AdaBoost increases the emphasis on observations that previous weak
+              learners misclassified, then combines learners using weighted
+              votes.
+            </p>
+            <pre><code>from sklearn.ensemble import AdaBoostClassifier
+from sklearn.tree import DecisionTreeClassifier
+
+model = AdaBoostClassifier(
+    estimator=DecisionTreeClassifier(max_depth=1),
+    n_estimators=100,
+    learning_rate=0.5,
+    random_state=42
+)
+model.fit(X_train, y_train)</code></pre>
+          </details>
+
+          <details>
+            <summary>9.4 Gradient Boosting</summary>
+            <p>
+              Gradient Boosting adds learners to reduce the gradient of a loss
+              function. It supports different differentiable objectives.
+            </p>
+            <pre><code>from sklearn.ensemble import GradientBoostingClassifier
+
+model = GradientBoostingClassifier(
+    n_estimators=100,
+    learning_rate=0.05,
+    max_depth=3,
+    random_state=42
+)
+model.fit(X_train, y_train)</code></pre>
+          </details>
+
+          <details>
+            <summary>9.5 XGBoost, LightGBM and CatBoost</summary>
+            <p>All three are powerful gradient-boosted tree libraries.</p>
+            <ul>
+              <li>
+                XGBoost: Regularization, efficient training and flexible
+                objectives.
+              </li>
+              <li>
+                LightGBM: Histogram algorithms and leaf-wise growth for
+                efficiency.
+              </li>
+              <li>
+                CatBoost: Designed to handle categorical features effectively.
+              </li>
+            </ul>
+            <p>
+              Compare them on validation data rather than assuming one always
+              wins.
+            </p>
+          </details>
+
+          <details>
+            <summary>9.6 Voting Classifier</summary>
+            <p>Voting combines predictions from several models.</p>
+            <ul>
+              <li>Hard voting: Choose the majority predicted class.</li>
+              <li>
+                Soft voting: Average predicted class probabilities and choose
+                the highest probability.
+              </li>
+            </ul>
+            <pre><code>from sklearn.ensemble import VotingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.naive_bayes import GaussianNB
+
+ensemble = VotingClassifier(
+    estimators=[
+        ("lr", LogisticRegression(max_iter=1000)),
+        ("rf", RandomForestClassifier(random_state=42)),
+        ("nb", GaussianNB())
+    ],
+    voting="soft"
+)</code></pre>
+            <p>
+              Soft voting generally requires meaningful, reasonably calibrated
+              probabilities from component models.
+            </p>
+          </details>
+
+          <details>
+            <summary>9.7 Stacking and Blending</summary>
+            <p>
+              Stacking trains a meta-model using predictions from base models.
+              To avoid leakage, meta-model training data should use out-of-fold
+              predictions from base models.
+            </p>
+            <p>
+              Blending is similar but commonly uses a dedicated holdout set to
+              train the meta-model.
+            </p>
+            <div class="callout">
+              <b>Key distinction:</b> Bagging trains models in parallel on
+              resampled data. Boosting builds sequentially. Stacking learns how
+              to combine predictions from different models.
+            </div>
+          </details>
+        </section>
+
+        <!-- ADVANCED -->
+        <section id="advanced">
+          <h2>10. Advanced ML Concepts</h2>
+
+          <details open>
+            <summary>10.1 Gradient Descent</summary>
+            <p>
+              Gradient descent is an optimization algorithm that updates model
+              parameters to reduce a differentiable objective.
+            </p>
+            <div class="formula">θnew = θold − η × ∇J(θ)</div>
+            <p>
+              η is the learning rate and ∇J is the gradient of the objective.
+            </p>
+            <p>
+              Intuition: Move parameters in the direction that reduces the loss.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              10.2 Batch, Stochastic and Mini-batch Gradient Descent
+            </summary>
+            <table>
+              <tr>
+                <th>Method</th>
+                <th>Data per update</th>
+              </tr>
+              <tr>
+                <td>Batch GD</td>
+                <td>Entire training dataset</td>
+              </tr>
+              <tr>
+                <td>Stochastic GD</td>
+                <td>One observation</td>
+              </tr>
+              <tr>
+                <td>Mini-batch GD</td>
+                <td>A small batch of observations</td>
+              </tr>
+            </table>
+            <p>
+              Mini-batch training is widely used because it balances
+              computational efficiency and noisy gradient updates.
+            </p>
+          </details>
+
+          <details>
+            <summary>10.3 Momentum and Adam Optimizer</summary>
+            <p>
+              Momentum uses a moving accumulation of gradients to smooth updates
+              and accelerate progress in consistent directions.
+            </p>
+            <p>
+              Adam combines moving averages of gradients and squared gradients,
+              with adaptive parameter-wise step sizes.
+            </p>
+            <p>
+              These optimizers are especially important in neural network
+              training.
+            </p>
+          </details>
+
+          <details>
+            <summary>10.4 Learning Rate Scheduling and Early Stopping</summary>
+            <p>
+              A learning rate schedule changes the step size during training. It
+              may decrease the learning rate as training progresses.
+            </p>
+            <p>
+              Early stopping halts training when validation performance stops
+              improving, helping reduce overfitting.
+            </p>
+          </details>
+
+          <details>
+            <summary>
+              10.5 Hyperparameter Tuning: Grid Search and Random Search
+            </summary>
+            <p>
+              Hyperparameters control model configuration rather than being
+              learned directly as model parameters.
+            </p>
+            <pre><code>from sklearn.model_selection import GridSearchCV
+from sklearn.ensemble import RandomForestClassifier
+
+params = {
+    "n_estimators": [100, 200],
+    "max_depth": [5, 10, None],
+    "min_samples_leaf": [1, 5]
+}
+
+search = GridSearchCV(
+    RandomForestClassifier(random_state=42),
+    params,
+    cv=5,
+    scoring="f1",
+    n_jobs=-1
+)
+
+search.fit(X_train, y_train)
+print(search.best_params_)
+print(search.best_score_)</code></pre>
+            <p>
+              Grid search evaluates every combination. Random search samples
+              combinations and can be more efficient when many hyperparameters
+              exist.
+            </p>
+          </details>
+
+          <details>
+            <summary>10.6 Bayesian Optimization and Optuna</summary>
+            <p>
+              Bayesian optimization uses a probabilistic surrogate model to
+              choose promising hyperparameter configurations based on previous
+              trials.
+            </p>
+            <p>
+              Optuna is a popular framework for hyperparameter optimization.
+            </p>
+            <pre><code>import optuna
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import cross_val_score
+
+def objective(trial):
+    depth = trial.suggest_int("max_depth", 3, 20)
+    trees = trial.suggest_int("n_estimators", 50, 300)
+
+    model = RandomForestClassifier(
+        max_depth=depth,
+        n_estimators=trees,
+        random_state=42
+    )
+
+    return cross_val_score(
+        model, X_train, y_train, cv=5, scoring="f1"
+    ).mean()
+
+study = optuna.create_study(direction="maximize")
+study.optimize(objective, n_trials=30)
+
+print(study.best_params)</code></pre>
+            <p>Use a separate final test set after tuning.</p>
+          </details>
+
+          <details>
+            <summary>10.7 Imbalanced Learning and SMOTE</summary>
+            <p>
+              Advanced imbalance handling includes class-weighted objectives,
+              random over/undersampling, SMOTE and variations such as
+              Borderline-SMOTE.
+            </p>
+            <p>
+              Always evaluate on data that retains the natural class
+              distribution. The goal is not to make the test set balanced; it is
+              to learn from training data without leaking synthetic examples
+              into evaluation.
+            </p>
+          </details>
+
+          <details>
+            <summary>10.8 Anomaly Detection and Isolation Forest</summary>
+            <p>
+              Anomaly detection identifies observations that differ
+              substantially from typical behavior.
+            </p>
+            <p>
+              Applications include fraud detection, network intrusion and
+              unusual customer activity.
+            </p>
+            <pre><code>from sklearn.ensemble import IsolationForest
+
+model = IsolationForest(
+    contamination=0.02,
+    random_state=42
+)
+
+labels = model.fit_predict(X_train)
+# -1 = anomaly, 1 = inlier</code></pre>
+            <p>
+              Contamination is an estimate of the proportion of anomalies, not a
+              guarantee of the true anomaly rate.
+            </p>
+          </details>
+
+          <details>
+            <summary>10.9 One-Class SVM</summary>
+            <p>
+              One-Class SVM learns a boundary around typical training
+              observations and identifies observations outside that learned
+              region as unusual.
+            </p>
+            <pre><code>from sklearn.svm import OneClassSVM
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+model = make_pipeline(
+    StandardScaler(),
+    OneClassSVM(kernel="rbf", nu=0.05)
+)
+
+model.fit(X_train)
+predictions = model.predict(X_test)</code></pre>
+            <p>Scaling and parameter tuning are important.</p>
+          </details>
+
+          <details>
+            <summary>10.10 Explainable AI: SHAP and LIME</summary>
+            <p>
+              Explainable AI helps people understand why a model made a
+              prediction.
+            </p>
+            <p>
+              <b>SHAP:</b> Uses Shapley-value ideas from cooperative game theory
+              to attribute a prediction to features.
+            </p>
+            <p>
+              <b>LIME:</b> Fits an interpretable local approximation around a
+              specific prediction.
+            </p>
+            <p>
+              For churn prediction, explanations can show that short tenure,
+              month-to-month contracts and high charges contributed to a
+              prediction.
+            </p>
+            <pre><code># SHAP example for a tree model
+import shap
+
+explainer = shap.TreeExplainer(model)
+values = explainer.shap_values(X_test)
+
+shap.summary_plot(values, X_test)</code></pre>
+            <p>
+              Explanations describe model behavior, not necessarily causal
+              effects. SHAP output formats can vary by model and library
+              version.
+            </p>
+          </details>
+
+          <details>
+            <summary>10.11 Probability Calibration</summary>
+            <p>
+              A model can rank customers well but produce probabilities that are
+              too high or too low.
+            </p>
+            <p>
+              Calibration methods include Platt scaling (sigmoid calibration)
+              and isotonic regression.
+            </p>
+            <pre><code>from sklearn.calibration import CalibratedClassifierCV
+
+calibrated = CalibratedClassifierCV(
+    estimator=model,
+    method="sigmoid",
+    cv=5
+)
+
+calibrated.fit(X_train, y_train)
+probabilities = calibrated.predict_proba(X_test)[:, 1]</code></pre>
+            <p>
+              Evaluate calibration with reliability diagrams and proper scoring
+              rules such as log loss or Brier score.
+            </p>
+          </details>
+        </section>
+
+        <!-- EXPANDED TEACHING NOTES -->
+        <section id="deep-dive">
+          <h2>Deep-Dive Lessons: Intuition, Numbers, and ML Use</h2>
+          <p>
+            Use these lessons alongside the corresponding chapters above. Each
+            one starts with a plain-language definition, then works through a
+            small example and connects it to a real modelling decision.
+          </p>
+
+          <details open>
+            <summary>Why do we need a validation set?</summary>
+            <h4>Definition</h4>
+            <p>
+              A validation set is data held aside while trying model choices. It
+              estimates how a choice may perform on new cases. The test set is
+              reserved for a final, once-only check after choices are finished.
+            </p>
+            <h4>Easy example</h4>
+            <p>
+              Imagine practising with old exam questions. If you repeatedly
+              change your study method based on one practice exam, you gradually
+              tailor yourself to that exam. A second untouched exam gives a more
+              honest estimate of readiness. In ML, repeatedly tuning against the
+              test set turns it into another training signal.
+            </p>
+            <h4>Churn example</h4>
+            <p>
+              Split customers into train, validation, and test groups. Fit
+              imputation values and encoders using train only. Choose tree depth
+              and probability threshold using validation. Report the final test
+              score once. If customers have repeated monthly rows, keep all rows
+              for one customer together; otherwise nearly identical records can
+              appear on both sides.
+            </p>
+            <div class="warning">
+              <strong>Common mistake:</strong> preprocessing the whole dataset
+              before splitting. Even without using the target, a full-data mean
+              or category list lets information from the test set influence
+              training.
+            </div>
+          </details>
+
+          <details open>
+            <summary>Probability, odds, and logistic regression</summary>
+            <h4>Definition and intuition</h4>
+            <p>
+              Probability is a fraction from 0 to 1. Odds compare an event with
+              its alternative: odds = p/(1−p). Logistic regression predicts
+              log-odds as a weighted sum, then converts log-odds back to
+              probability. This keeps predictions between 0 and 1 while allowing
+              feature effects to add on the log-odds scale.
+            </p>
+            <div class="formula">
+              log(p/(1−p)) = b₀ + b₁x₁ + … + bₖxₖ &nbsp; ; &nbsp; p = 1/(1+e⁻ᶻ)
+            </div>
+            <h4>Worked numeric example</h4>
+            <p>
+              If a customer has predicted probability p=.80, their churn odds
+              are .80/.20=4 to 1. If a coefficient is b=.5, increasing that
+              feature by one unit multiplies the odds by e^.5≈1.65, all other
+              included features held fixed. It does <em>not</em> mean
+              probability rises by 50 percentage points. The probability change
+              depends on the starting probability.
+            </p>
+            <h4>ML application</h4>
+            <p>
+              Logistic regression is a strong churn baseline because it is fast,
+              produces scores, and supports understandable coefficient analysis.
+              Encode categorical variables, scale numeric variables when useful,
+              and inspect confidence intervals or resampling stability before
+              telling a business story about a coefficient.
+            </p>
+          </details>
+
+          <details open>
+            <summary>Confusion matrix and choosing a threshold</summary>
+            <h4>Definition</h4>
+            <p>
+              A confusion matrix compares predicted classes with actual classes.
+              True positive means a churner was flagged; false positive means a
+              retained customer was flagged; false negative means a churner was
+              missed; true negative means a retained customer was left alone.
+            </p>
+            <table>
+              <tr>
+                <th></th>
+                <th>Actually churns</th>
+                <th>Actually stays</th>
+              </tr>
+              <tr>
+                <th>Flag for outreach</th>
+                <td>TP: helpful contact</td>
+                <td>FP: unnecessary contact</td>
+              </tr>
+              <tr>
+                <th>No outreach</th>
+                <td>FN: missed opportunity</td>
+                <td>TN: correctly left alone</td>
+              </tr>
+            </table>
+            <p>
+              Suppose TP=18, FP=12, FN=6, TN=64. Recall=18/(18+6)=.75: the model
+              catches three quarters of churners. Precision=18/(18+12)=.60: six
+              in ten flagged people churn. A lower threshold usually raises
+              recall and lowers precision. The best threshold depends on
+              outreach capacity, contact cost, customer annoyance, and expected
+              retention value.
+            </p>
+            <h4>Why accuracy misleads</h4>
+            <p>
+              If only 10 of 100 customers churn, a model that always predicts
+              “stay” has 90% accuracy and zero churn recall. Always compare to a
+              simple baseline and report class-specific metrics.
+            </p>
+          </details>
+
+          <details open>
+            <summary>Gradient descent without the mystery</summary>
+            <h4>Definition</h4>
+            <p>
+              Gradient descent is a repeated parameter update that moves a model
+              toward lower loss. Picture standing on a hill in fog: estimate the
+              steepest uphill direction, then take a step the other way. The
+              gradient gives direction and steepness; the learning rate controls
+              step size.
+            </p>
+            <div class="formula">θ_new = θ_old − η × gradient(loss)</div>
+            <h4>Worked example</h4>
+            <p>
+              Let loss J(w)=(w−4)². Its derivative is 2(w−4). At w=1, the
+              gradient is −6. With learning rate η=.1, the new weight is
+              1−.1(−6)=1.6. It moved toward 4. Repeating updates approaches the
+              minimum. A very large step can jump across the valley; a tiny step
+              makes learning slow.
+            </p>
+            <h4>ML connection</h4>
+            <p>
+              Neural networks use this idea with backpropagation to compute
+              gradients for millions of weights. Mini-batch training estimates
+              the gradient from a subset of rows, which is faster but noisy.
+              Monitor training and validation loss: falling training loss with
+              rising validation loss is a warning of overfitting.
+            </p>
+          </details>
+
+          <details open>
+            <summary>What PCA actually keeps and throws away</summary>
+            <h4>Definition</h4>
+            <p>
+              Principal Component Analysis rotates numeric data into new
+              perpendicular axes. The first axis captures the largest possible
+              variance; the next captures the most remaining variance while
+              staying perpendicular. Keeping fewer axes compresses data and
+              discards some variation.
+            </p>
+            <h4>Small example</h4>
+            <p>
+              If two standardised features move almost together, their points
+              form a narrow diagonal cloud. One component can describe movement
+              along that diagonal; a second describes small deviations away from
+              it. If the eigenvalues are 1.8 and .2, total variance is 2 and the
+              first component explains 1.8/2=90%.
+            </p>
+            <h4>Churn application and limitation</h4>
+            <p>
+              PCA can visualise customer structure or reduce correlated numeric
+              dimensions before a distance-based model. But the direction with
+              the most customer variation may have little connection to churn.
+              PCA components mix original features, so they are harder to
+              explain to retention teams. Standardise first and fit PCA only on
+              training folds.
+            </p>
+          </details>
+
+          <details open>
+            <summary>Missing data: what the blank may mean</summary>
+            <p>
+              A missing value can mean “not recorded,” “not applicable,” or
+              “customer did not have this service.” Those meanings are
+              different. First measure how much is missing and whether
+              missingness differs by target or group. Median imputation is a
+              robust numeric baseline; most-frequent imputation is a categorical
+              baseline. Add a missingness indicator when the fact that a value
+              is absent may itself carry information.
+            </p>
+            <p>
+              <strong>Example:</strong> TotalCharges may be blank for a
+              brand-new customer with zero tenure. Replacing the blank with a
+              typical customer’s bill invents history. Check the row and domain
+              meaning first; a valid zero or explicit “new account” category may
+              be better. Fit the imputer on training data only.
+            </p>
+          </details>
+
+          <details open>
+            <summary>Feature scaling: why units change some models</summary>
+            <p>
+              Standardisation transforms x to z=(x−training mean)/(training
+              standard deviation). It gives a feature a comparable scale, which
+              helps distance calculations and gradient optimisation. For
+              example, tenure may range 0–72 while monthly charges range 20–120;
+              an unscaled Euclidean distance can be dominated by whichever
+              feature has larger numeric spread.
+            </p>
+            <p>
+              Scaling is usually important for k-nearest neighbours, k-means,
+              PCA, and many linear or neural models. Tree splits depend on
+              ordering, so trees generally do not need scaling. Scaling does not
+              remove outliers; robust scaling or a justified transformation may
+              be needed.
+            </p>
+          </details>
+
+          <details open>
+            <summary>Overfitting and the bias–variance trade-off</summary>
+            <p>
+              <strong>Underfitting</strong> means a model is too simple to
+              capture a real pattern: both training and validation errors are
+              high. <strong>Overfitting</strong> means it memorises details that
+              do not repeat: training error is low while validation error is
+              much higher. A deeper tree can reduce training error while
+              increasing this gap.
+            </p>
+            <p>
+              Reduce overfitting with simpler models, regularisation, more
+              representative data, sensible feature design, early stopping, or
+              ensembling. Do not choose a model because its training score is
+              impressive. Use validation results and report uncertainty across
+              folds.
+            </p>
+          </details>
+
+          <details open>
+            <summary>
+              Churn prediction is not the same as churn prevention
+            </summary>
+            <p>
+              A predictive model estimates who is likely to churn under the
+              current process. It does not tell us which customer will be saved
+              by a discount. High-risk customers may be impossible to retain,
+              while moderate-risk customers may respond strongly to outreach. To
+              measure intervention impact, use a controlled experiment or uplift
+              modelling with treatment and control groups.
+            </p>
+            <p>
+              <strong>Example:</strong> If 100 flagged customers receive a
+              discount and 20 stay, that alone does not show the discount
+              worked: perhaps 18 would have stayed anyway. Compare against a
+              similar randomly assigned control group and measure incremental
+              retention minus intervention cost.
+            </p>
+          </details>
+
+          <details open>
+            <summary>Model interpretation: association is not cause</summary>
+            <p>
+              A coefficient, tree split, permutation score, or SHAP value
+              describes how a fitted model uses information in its data. It does
+              not prove that changing the feature will change churn. Contract
+              type may be associated with churn because it affects commitment,
+              because different customers select different contracts, or because
+              another factor influences both.
+            </p>
+            <p>
+              Use explanations to generate questions and check whether they are
+              stable across samples. Use experiments or causal methods to
+              estimate the effect of an intervention.
+            </p>
+          </details>
+        </section>
+
+        <!-- PROJECT -->
+        <section id="project">
+          <h2>11. Apply Everything: Customer Churn ML Project</h2>
+          <p>
+            This is the practical sequence to convert the theory into a working
+            machine learning project.
+          </p>
+
+          <h3>Step 1: Define the problem</h3>
+          <p>
+            Predict whether an existing customer will churn using information
+            available before the prediction date.
+          </p>
+
+          <h3>Step 2: Load and inspect the data</h3>
+          <pre><code>import pandas as pd
+
+df = pd.read_csv("WA_Fn-UseC_-Telco-Customer-Churn.csv")
+
+print(df.shape)
+print(df.head())
+print(df.info())
+print(df["Churn"].value_counts())</code></pre>
+
+          <h3>Step 3: Clean the data</h3>
+          <pre><code>df["TotalCharges"] = pd.to_numeric(
+    df["TotalCharges"], errors="coerce"
+)
+
+df = df.drop(columns=["customerID"])
+
+X = df.drop(columns=["Churn"])
+y = df["Churn"].map({"No": 0, "Yes": 1})</code></pre>
+
+          <h3>Step 4: Split the data</h3>
+          <pre><code>from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)</code></pre>
+
+          <h3>Step 5: Build preprocessing and model pipeline</h3>
+          <pre><code>from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+
+numeric = X_train.select_dtypes(include="number").columns
+categorical = X_train.select_dtypes(exclude="number").columns
+
+num_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler())
+])
+
+cat_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(handle_unknown="ignore"))
+])
+
+preprocessor = ColumnTransformer([
+    ("num", num_pipeline, numeric),
+    ("cat", cat_pipeline, categorical)
+])
+
+pipeline = Pipeline([
+    ("preprocessor", preprocessor),
+    ("model", LogisticRegression(
+        max_iter=1000,
+        class_weight="balanced"
+    ))
+])
+
+pipeline.fit(X_train, y_train)</code></pre>
+
+          <h3>Step 6: Evaluate</h3>
+          <pre><code>from sklearn.metrics import (
+    classification_report,
+    confusion_matrix,
+    roc_auc_score
+)
+
+pred = pipeline.predict(X_test)
+probs = pipeline.predict_proba(X_test)[:, 1]
+
+print(confusion_matrix(y_test, pred))
+print(classification_report(y_test, pred))
+print("ROC-AUC:", roc_auc_score(y_test, probs))</code></pre>
+
+          <h3>Step 7: Compare models</h3>
+          <p>
+            Try logistic regression, decision tree, random forest, gradient
+            boosting and XGBoost. Compare them using the same splits and
+            suitable metrics.
+          </p>
+
+          <h3>Step 8: Improve the model</h3>
+          <ul>
+            <li>Analyze false positives and false negatives.</li>
+            <li>Experiment with thresholds.</li>
+            <li>Perform cross-validation.</li>
+            <li>Test feature engineering.</li>
+            <li>Tune hyperparameters.</li>
+            <li>Check probability calibration.</li>
+            <li>Use SHAP or other explanations where appropriate.</li>
+          </ul>
+
+          <h3>Step 9: Prepare for deployment</h3>
+          <p>
+            Save the fitted pipeline, validate incoming data, expose predictions
+            through FastAPI, containerize with Docker and monitor the model in
+            production.
+          </p>
+
+          <div class="success">
+            <b>Project completion goal:</b> You should be able to explain the
+            business problem, data cleaning decisions, feature choices, model
+            selection, evaluation metrics, errors and deployment approach.
+          </div>
+        </section>
+
+        <!-- REVISION -->
+        <section id="revision">
+          <h2>12. Master Revision Checklist</h2>
+          <p>
+            Use this checklist to track your understanding. Mark a topic
+            complete only after you can explain it and solve a small example.
+          </p>
+          <div id="checklist"></div>
+          <p id="checkCount" class="muted">0 topics completed</p>
+          <button onclick="resetChecks()">Reset checklist</button>
+        </section>
+
+        <section>
+          <h2>13. Interview Revision Questions</h2>
+          <details>
+            <summary>
+              What is the difference between AI, ML and Deep Learning?
+            </summary>
+            <p>
+              AI is the broad field of intelligent systems. ML is a subset of AI
+              that learns from data. Deep Learning is a subset of ML using
+              multi-layer neural networks.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What is the difference between normalization and standardization?
+            </summary>
+            <p>
+              Min-Max normalization maps values to a chosen range, commonly 0 to
+              1. Standardization subtracts the mean and divides by standard
+              deviation.
+            </p>
+          </details>
+          <details>
+            <summary>Why do we split data before preprocessing?</summary>
+            <p>
+              To avoid test information influencing imputation, scaling, feature
+              selection or other learned transformations.
+            </p>
+          </details>
+          <details>
+            <summary>Why can accuracy be misleading?</summary>
+            <p>
+              When classes are imbalanced, a model can predict the majority
+              class and still achieve high accuracy while failing to identify
+              the minority class.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What is the difference between bagging and boosting?
+            </summary>
+            <p>
+              Bagging trains models independently on resampled data and combines
+              them. Boosting builds models sequentially to improve the ensemble.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What is the difference between PCA and feature selection?
+            </summary>
+            <p>
+              Feature selection keeps a subset of original features. PCA creates
+              new components as combinations of original features.
+            </p>
+          </details>
+          <details>
+            <summary>What is data leakage?</summary>
+            <p>
+              It is the use of information during training that would not
+              legitimately be available at prediction time, causing overly
+              optimistic evaluation.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What is the difference between a parameter and hyperparameter?
+            </summary>
+            <p>
+              Parameters are learned from data. Hyperparameters configure the
+              learning process or model before fitting.
+            </p>
+          </details>
+        </section>
+
+        <footer>
+          <p>Machine Learning Study Guide • Beginner to Advanced</p>
+          <p>
+            Use this as a learning reference. Verify package APIs against the
+            documentation for the versions you install.
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      const sections = [
+        "Population vs sample",
+        "Sampling techniques",
+        "Mean, median and mode",
+        "Range and IQR",
+        "Variance and standard deviation",
+        "Percentiles and quartiles",
+        "Normal distribution",
+        "Skewness",
+        "Kurtosis",
+        "Covariance",
+        "Correlation",
+        "Confidence intervals",
+        "Hypothesis testing",
+        "P-values",
+        "Z-test and t-test",
+        "Chi-square test",
+        "ANOVA",
+        "Dataset understanding",
+        "Data types",
+        "Missing values",
+        "Outliers",
+        "EDA and visualization",
+        "Train-test split",
+        "Feature scaling",
+        "Encoding",
+        "Imbalanced data",
+        "Data leakage",
+        "Pipelines",
+        "ML types",
+        "Features and labels",
+        "Loss functions",
+        "Parameters and hyperparameters",
+        "Overfitting and underfitting",
+        "Bias-variance tradeoff",
+        "Regularization",
+        "Cross-validation",
+        "Linear regression",
+        "Multiple regression",
+        "OLS",
+        "Polynomial regression",
+        "Ridge",
+        "Lasso",
+        "Elastic Net",
+        "Decision tree regression",
+        "Random forest regression",
+        "Gradient boosting regression",
+        "XGBoost",
+        "LightGBM",
+        "CatBoost",
+        "SVR",
+        "KNN regression",
+        "Logistic regression",
+        "KNN classification",
+        "Naive Bayes",
+        "Decision tree classification",
+        "Random forest classification",
+        "SVM",
+        "LDA",
+        "QDA",
+        "PCA",
+        "K-Means",
+        "Hierarchical clustering",
+        "DBSCAN",
+        "Gaussian mixture models",
+        "Mean Shift",
+        "Spectral clustering",
+        "Kernel PCA",
+        "t-SNE",
+        "UMAP",
+        "SVD",
+        "Factor Analysis",
+        "Apriori",
+        "FP-Growth",
+        "Regression metrics",
+        "Classification metrics",
+        "Confusion matrix",
+        "ROC-AUC",
+        "PR-AUC",
+        "Log loss",
+        "Validation techniques",
+        "Feature engineering",
+        "Feature selection",
+        "VIF",
+        "Bagging",
+        "Boosting",
+        "AdaBoost",
+        "Voting",
+        "Stacking",
+        "Gradient descent",
+        "SGD",
+        "Momentum",
+        "Adam",
+        "Learning rate scheduling",
+        "Early stopping",
+        "Grid search",
+        "Random search",
+        "Bayesian optimization",
+        "Optuna",
+        "SMOTE",
+        "Anomaly detection",
+        "Isolation Forest",
+        "One-Class SVM",
+        "SHAP",
+        "LIME",
+        "Probability calibration",
+      ];
+
+      const container = document.getElementById("checklist");
+      sections.forEach((name, i) => {
+        const label = document.createElement("label");
+        label.className = "check";
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.dataset.id = i;
+        input.addEventListener("change", updateProgress);
+        const text = document.createElement("span");
+        text.textContent = name;
+        label.append(input, text);
+        container.appendChild(label);
+      });
+
+      function updateProgress() {
+        const total = sections.length;
+        const completed = document.querySelectorAll(
+          "#checklist input:checked",
+        ).length;
+        document.getElementById("progressBar").style.width =
+          (completed / total) * 100 + "%";
+        document.getElementById("progressText").textContent =
+          completed + " / " + total + " topics completed";
+        document.getElementById("checkCount").textContent =
+          completed + " / " + total + " topics completed";
+      }
+
+      function resetChecks() {
+        document
+          .querySelectorAll("#checklist input")
+          .forEach((x) => (x.checked = false));
+        updateProgress();
+      }
+
+      document.getElementById("search").addEventListener("input", function () {
+        const query = this.value.toLowerCase();
+        document.querySelectorAll("main details").forEach((detail) => {
+          detail.style.display = detail.innerText.toLowerCase().includes(query)
+            ? ""
+            : "none";
+        });
+        document.querySelectorAll("main section").forEach((section) => {
+          if (!query) section.style.display = "";
+        });
+      });
+    </script>
+  </body>
+</html>
