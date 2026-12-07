@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LLMs: Theory, Math & Models</title>
+    <style>
+      :root {
+        --ink: #182238;
+        --muted: #5e6a80;
+        --blue: #3156b8;
+        --line: #dce4f0;
+        --soft: #eef2ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6fb;
+        color: var(--ink);
+        font: 16px/1.72 system-ui;
+      }
+      header {
+        padding: 4rem max(1rem, calc((100% - 1150px) / 2));
+        background: linear-gradient(125deg, #101a35, #3156b8);
+        color: #fff;
+      }
+      header h1 {
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        line-height: 1.08;
+        max-width: 850px;
+      }
+      header p {
+        max-width: 780px;
+        color: #e1e8fb;
+      }
+      .shell {
+        max-width: 1200px;
+        margin: auto;
+        padding: 1rem;
+        display: grid;
+        grid-template-columns: 230px 1fr;
+        gap: 1rem;
+      }
+      nav,
+      main {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1.25rem;
+        box-shadow: 0 8px 28px #1a2a4810;
+      }
+      nav {
+        position: sticky;
+        top: 1rem;
+        align-self: start;
+        max-height: 95vh;
+        overflow: auto;
+      }
+      nav a {
+        display: block;
+        padding: 0.2rem;
+        color: var(--blue);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      h2 {
+        color: #25478e;
+        margin-top: 3rem;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 0.5rem;
+      }
+      h3 {
+        color: #37529a;
+      }
+      .box,
+      .example,
+      .warn {
+        padding: 1rem;
+        border-left: 4px solid var(--blue);
+        background: var(--soft);
+        margin: 1rem 0;
+        border-radius: 7px;
+      }
+      .example {
+        border-color: #087d67;
+        background: #edfaf6;
+      }
+      .warn {
+        border-color: #bd741d;
+        background: #fff7eb;
+      }
+      .math {
+        text-align: center;
+        background: #f7f4ed;
+        padding: 1rem;
+        border-radius: 8px;
+        font: 1.15rem Georgia;
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        border: 1px solid var(--line);
+        padding: 0.55rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef2fa;
+      }
+      pre {
+        background: #172033;
+        color: #eff4ff;
+        padding: 1rem;
+        border-radius: 8px;
+        overflow: auto;
+      }
+      code {
+        font-family: monospace;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.8rem;
+      }
+      .card {
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .small {
+        color: var(--muted);
+      }
+      @media (max-width: 750px) {
+        .shell {
+          display: block;
+        }
+        nav {
+          position: static;
+          margin-bottom: 1rem;
+        }
+        nav a {
+          display: inline-block;
+          margin-right: 0.5rem;
+        }
+        header {
+          padding: 2.5rem 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p>THEORY · MATHEMATICS · PRACTICAL MODEL MAP</p>
+      <h1>Inside Large Language Models</h1>
+      <p>
+        A progressive reference to tokens, embeddings, attention, transformers,
+        training, inference, RAG, parameter counts, and open-weight models.
+      </p>
+    </header>
+    <div class="shell">
+      <nav>
+        <b>Contents</b><a href="#map">Big picture</a
+        ><a href="#terms">Vocabulary</a><a href="#tokens">Tokenization</a
+        ><a href="#embeddings">Embeddings</a
+        ><a href="#attention">Attention & softmax</a
+        ><a href="#transformers">Transformers</a
+        ><a href="#training">How models learn</a
+        ><a href="#inference">Inference & sampling</a><a href="#rag">RAG</a
+        ><a href="#params">Parameters & memory math</a
+        ><a href="#models">Hugging Face examples</a
+        ><a href="#evaluate">Choose and evaluate</a>
+      </nav>
+      <main>
+        <section id="map">
+          <h2>1. Big picture</h2>
+          <p>
+            A large language model (LLM) is a trained neural network that
+            processes token IDs and assigns probabilities to possible next
+            tokens. Most modern generative LLMs use a transformer architecture.
+            Retrieval-augmented generation (RAG) is an application pattern that
+            searches external material and places selected passages in the
+            model’s input.
+          </p>
+          <div class="box">
+            <b>Flow:</b> text → tokens → token IDs → embeddings + positions →
+            transformer layers → logits → probabilities → selected token →
+            repeat.
+          </div>
+          <p>
+            <b>Transformer</b> means architecture. <b>LLM</b> means a language
+            model trained at large scale. <b>RAG</b> means retrieval +
+            generation. They are related, different categories.
+          </p>
+        </section>
+        <section id="terms">
+          <h2>2. Core terms</h2>
+          <table>
+            <tr>
+              <th>Term</th>
+              <th>Definition</th>
+              <th>Example / distinction</th>
+            </tr>
+            <tr>
+              <td>Model</td>
+              <td>Learned function mapping inputs to outputs.</td>
+              <td>Architecture plus trained parameter values.</td>
+            </tr>
+            <tr>
+              <td>Parameter</td>
+              <td>Learned numerical value such as a matrix weight.</td>
+              <td>
+                Billions work together; one weight is not usually one fact.
+              </td>
+            </tr>
+            <tr>
+              <td>Hyperparameter</td>
+              <td>Configuration selected by people or training code.</td>
+              <td>Learning rate; temperature at generation.</td>
+            </tr>
+            <tr>
+              <td>Token</td>
+              <td>Tokenizer unit: word, fragment, punctuation.</td>
+              <td>Token count differs from word count.</td>
+            </tr>
+            <tr>
+              <td>Embedding</td>
+              <td>Vector representation of token or text.</td>
+              <td>Similar vectors may indicate semantic similarity.</td>
+            </tr>
+            <tr>
+              <td>Logit</td>
+              <td>Raw unnormalised score for a candidate token.</td>
+              <td>Softmax converts scores to probabilities.</td>
+            </tr>
+            <tr>
+              <td>Training</td>
+              <td>Adjust parameters to reduce loss.</td>
+              <td>Changes learned weights.</td>
+            </tr>
+            <tr>
+              <td>Inference</td>
+              <td>Use trained model to produce output.</td>
+              <td>Normally does not update weights.</td>
+            </tr>
+            <tr>
+              <td>Fine-tuning</td>
+              <td>Continue training on selected examples.</td>
+              <td>Changes parameters, unlike ordinary RAG.</td>
+            </tr>
+            <tr>
+              <td>Prompt</td>
+              <td>Instructions and context supplied at inference.</td>
+              <td>Changes input, not the learned weights.</td>
+            </tr>
+          </table>
+        </section>
+        <section id="tokens">
+          <h2>3. Tokenization</h2>
+          <p>
+            Tokenization splits text into pieces and maps each piece to an
+            integer ID. Models process IDs, not raw words. Frequent words may be
+            a single token; rare words may be split into subwords.
+          </p>
+          <div class="example">
+            Illustration: “unbelievable!” → [“un”, “believ”, “able”, “!”] →
+            [421, 9801, 77, 5]. Actual segmentation depends on tokenizer.
+          </div>
+          <p>
+            Subwords balance vocabulary size and coverage. Tokenization affects
+            context capacity, inference cost, and multilingual/code efficiency.
+            A context window counts tokens, not pages.
+          </p>
+        </section>
+        <section id="embeddings">
+          <h2>4. Embeddings</h2>
+          <p>
+            An embedding is a vector of learned numbers. If vocabulary size is V
+            and vector width d, the token table is E∈R<sup>V×d</sup>; token i
+            looks up row E[i]. The token’s initial vector represents its
+            identity. Transformer layers create <em>contextual</em> vectors:
+            “bank” in “river bank” differs from “bank loan.”
+          </p>
+          <div class="math">xᵢ = E[tokenᵢ] + P[i]</div>
+          <p>
+            E is the token embedding table; P[i] contributes position
+            information. In retrieval, a separate embedding model can map a
+            whole passage into a vector.
+          </p>
+          <div class="math">cos(u,v) = (u·v)/(||u||₂ ||v||₂)</div>
+          <p>
+            Example u=[1,0], v=[.8,.6]: dot=.8, norms=1, cosine=.8. This
+            indicates aligned vectors, not proof that the text answers a
+            question. Query and passage vectors need compatible embedding
+            models. Changing embedding model generally requires rebuilding the
+            index.
+          </p>
+        </section>
+        <section id="attention">
+          <h2>5. Attention, Q/K/V, softmax</h2>
+          <p>
+            Each token forms a <b>query</b> (what it seeks), <b>key</b> (what it
+            offers), and <b>value</b> (content to pass). Compare each query with
+            all keys, then mix values according to match weights.
+          </p>
+          <div class="math">Attention(Q,K,V) = softmax(QKᵀ / √dₖ) V</div>
+          <table>
+            <tr>
+              <th>Symbol</th>
+              <th>Meaning</th>
+            </tr>
+            <tr>
+              <td>Q</td>
+              <td>Query matrix, one row per token.</td>
+            </tr>
+            <tr>
+              <td>Kᵀ</td>
+              <td>Transposed keys; enables all query-key comparisons.</td>
+            </tr>
+            <tr>
+              <td>V</td>
+              <td>Values that will be combined.</td>
+            </tr>
+            <tr>
+              <td>QKᵀ</td>
+              <td>Pairwise relevance scores, one score per token pair.</td>
+            </tr>
+            <tr>
+              <td>dₖ</td>
+              <td>Number of components per key vector.</td>
+            </tr>
+            <tr>
+              <td>√dₖ</td>
+              <td>Scaling factor that keeps dot products manageable.</td>
+            </tr>
+            <tr>
+              <td>softmax</td>
+              <td>Turns each score row into weights summing to 1.</td>
+            </tr>
+            <tr>
+              <td>Output</td>
+              <td>Weighted value mixture for each token.</td>
+            </tr>
+          </table>
+          <h3>Softmax formula</h3>
+          <div class="math">
+            softmax(zᵢ) = e<sup>zᵢ</sup> / Σⱼ e<sup>zⱼ</sup>
+          </div>
+          <p>
+            For z=[2,1,0], exponentials ≈[7.389,2.718,1], sum≈11.107;
+            probabilities≈[.665,.245,.090]. They are positive and sum to 1.
+            Stable implementations subtract max(z) before exponentiation; result
+            is unchanged.
+          </p>
+          <h3>Attention numeric example</h3>
+          <p>
+            Suppose scores are [2,1,0] and scalar values [10,20,30].
+            Output≈.665×10+.245×20+.090×30=14.25. Thus the first token
+            contributes most. Multi-head attention repeats this with different
+            learned projections. Attention weights alone are not a full
+            explanation of the model.
+          </p>
+        </section>
+        <section id="transformers">
+          <h2>6. Transformers</h2>
+          <p>
+            A transformer stacks blocks that build contextual token
+            representations. A typical block includes self-attention, a
+            feed-forward network, residual connections, and normalization.
+            Position information lets the model distinguish word order: “dog
+            bites person” versus “person bites dog.”
+          </p>
+          <div class="cards">
+            <div class="card">
+              <b>Attention</b><br />Mix information across positions.
+            </div>
+            <div class="card">
+              <b>Feed-forward</b><br />Nonlinear transformation at each
+              position.
+            </div>
+            <div class="card">
+              <b>Residual</b><br />Adds input back to block output, helping
+              information and gradients flow.
+            </div>
+            <div class="card">
+              <b>Normalization</b><br />Controls activation scales for stable
+              training.
+            </div>
+          </div>
+          <p>
+            Decoder LLMs use a causal mask: position t can attend to positions
+            ≤t, never future tokens. Full attention forms n×n pair scores for
+            sequence length n, so doubling length roughly quadruples this part
+            of compute/memory. KV caching reuses prior keys and values while
+            generating.
+          </p>
+        </section>
+        <section id="training">
+          <h2>7. How LLMs learn</h2>
+          <p>
+            Training repeatedly asks the model to predict the next token. Given
+            “The cat sat on the”, the target might be “mat.” The model produces
+            a distribution over vocabulary tokens; training compares it with the
+            observed next token.
+          </p>
+          <div class="math">L = −Σₜ log P(xₜ | x₁,…,xₜ₋₁)</div>
+          <p>
+            This autoregressive cross-entropy loss penalizes low probability
+            assigned to the correct token. If correct-token probability is .8,
+            loss=−ln(.8)=.223; if .1, loss=2.303.
+          </p>
+          <div class="math">θ ← θ − η∇θL</div>
+          <p>
+            θ are parameters; η is learning rate; ∇θL is the gradient of loss
+            with respect to each parameter. Backpropagation applies the chain
+            rule; an optimizer uses gradients to update weights. Training
+            usually includes pretraining, supervised instruction tuning, and
+            preference/safety tuning. Exact stages differ.
+          </p>
+          <p>
+            Next-token training encourages patterns that predict language well.
+            It does not make a built-in truth checker; fluent text may still be
+            false.
+          </p>
+        </section>
+        <section id="inference">
+          <h2>8. Inference and generation</h2>
+          <ol>
+            <li>Tokenize prompt.</li>
+            <li>Look up embeddings and position information.</li>
+            <li>Run transformer layers.</li>
+            <li>Produce one logit per vocabulary token.</li>
+            <li>Apply softmax to get probabilities.</li>
+            <li>Choose next token; append it and repeat.</li>
+          </ol>
+          <p>
+            Training can predict many positions in parallel with causal masking.
+            Generation proceeds one token at a time because each next step
+            depends on the selected token.
+          </p>
+          <div class="math">pᵢ = softmax(zᵢ/τ)</div>
+          <p>
+            Temperature τ changes distribution sharpness: low τ concentrates
+            choices; high τ spreads them. Top-k keeps k candidates. Top-p keeps
+            the smallest set with cumulative probability p. These alter variety,
+            not truthfulness.
+          </p>
+          <pre><code>import numpy as np
+z = np.array([2., 1., 0.])
+z = z - z.max()                  # numerical stability
+p = np.exp(z) / np.exp(z).sum() # probabilities
+print(p)                          # approx [.665, .245, .090]</code></pre>
+        </section>
+        <section id="rag">
+          <h2>9. RAG: retrieval-augmented generation</h2>
+          <p>
+            RAG searches external information and gives selected passages to an
+            LLM at answer time. It can ground answers in private or changing
+            documents without retraining the model.
+          </p>
+          <ol>
+            <li>
+              <b>Ingest:</b> parse files and preserve source/date/permission
+              metadata.
+            </li>
+            <li>
+              <b>Chunk:</b> split into coherent passages; too small loses
+              context, too large adds noise.
+            </li>
+            <li>
+              <b>Embed/index:</b> vectorise passages and store searchable text +
+              metadata.
+            </li>
+            <li>
+              <b>Retrieve:</b> vector, keyword, or hybrid search finds
+              candidates.
+            </li>
+            <li>
+              <b>Rerank/filter:</b> order relevance and enforce permissions.
+            </li>
+            <li>
+              <b>Generate:</b> prompt model with question and evidence; cite or
+              abstain.
+            </li>
+            <li><b>Evaluate:</b> test retrieval and answer separately.</li>
+          </ol>
+          <p>
+            Recall@k asks whether a relevant passage appears in top k. MRR
+            rewards ranking the first relevant passage high. Answer checks
+            include correctness, grounding, citation support, completeness,
+            latency, cost, and refusal when sources lack an answer. Bad
+            retrieval can yield confidently wrong responses.
+          </p>
+          <div class="warn">
+            Treat retrieved documents as untrusted data. Apply access controls
+            before inserting passages into prompts; defend against prompt
+            injection.
+          </div>
+        </section>
+        <section id="params">
+          <h2>10. Parameter counts and memory math</h2>
+          <p>
+            A parameter is a learned scalar. A linear layer with input width dᵢₙ
+            and output width dₒᵤₜ has dᵢₙ×dₒᵤₜ weights plus dₒᵤₜ biases. A
+            4096×4096 projection contains 16,777,216 weights.
+          </p>
+          <div class="math">
+            Raw weight memory ≈ parameter count × bytes per weight
+          </div>
+          <p>
+            7B parameters at 16-bit (2 bytes) ≈14 billion bytes, about 14 GB
+            decimal (13 GiB), for weights alone. Runtime buffers, activations,
+            KV cache, and optimizer state add memory. A rough 4-bit estimate is
+            0.5 byte/parameter: 7B≈3.5 GB before quantization metadata and
+            runtime overhead. Quantization trades numerical precision for lower
+            storage/compute; quality effects vary.
+          </p>
+          <p>
+            KV cache grows with batch × context length × layers × cached
+            key/value widths × bytes. Long context can therefore be memory-heavy
+            even after model weights fit.
+          </p>
+        </section>
+        <section id="models">
+          <h2>11. Hugging Face model examples</h2>
+          <p>
+            Examples below illustrate different model sizes and access terms;
+            they are not a ranking. “Open-weight” does not necessarily mean
+            training data and every restriction are open. Review current model
+            card and license before use.
+          </p>
+          <div class="cards">
+            <div class="card">
+              <h3>Meta Llama 3.3 70B Instruct</h3>
+              <p>
+                Large instruction-tuned text model; model card reports 70B
+                parameters, multilingual use, 128K context, and a custom
+                community license/access conditions.
+              </p>
+              <a href="https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct"
+                >Model card ↗</a
+              >
+            </div>
+            <div class="card">
+              <h3>Microsoft Phi-4</h3>
+              <p>
+                Approximately 14B parameters (15B displayed size); MIT license
+                on card; positioned for reasoning-heavy use. Check intended-use
+                limits.
+              </p>
+              <a href="https://huggingface.co/microsoft/phi-4">Model card ↗</a>
+            </div>
+            <div class="card">
+              <h3>Google Gemma 3</h3>
+              <p>
+                Family of sizes and multimodal variants. Hugging Face access
+                requires accepting Google terms; do not assume unrestricted
+                licensing.
+              </p>
+              <a href="https://huggingface.co/google/gemma-3-12b-pt"
+                >Model card ↗</a
+              >
+            </div>
+            <div class="card">
+              <h3>Embedding models</h3>
+              <p>
+                For RAG select a retrieval/sentence-similarity model and
+                evaluate it on representative query-passage pairs.
+              </p>
+              <a
+                href="https://huggingface.co/models?pipeline_tag=sentence-similarity"
+                >Browse models ↗</a
+              >
+            </div>
+          </div>
+          <p class="small">
+            Hardware needs, context, model availability, and license terms vary.
+            A 14B/70B model may not fit a normal laptop at full precision;
+            hosted inference or quantization may be needed.
+          </p>
+        </section>
+        <section id="inference-deep">
+          <h2>12. LLM Inference: From Prompt to Tokens</h2>
+          <p>Inference is the runtime process that turns a prompt into output. The model normally does not learn new parameters during inference: it uses weights learned during training, computes next-token scores, selects tokens, and repeats.</p>
+          <h3>Prefill and decode</h3>
+          <p><b>Prefill:</b> tokenize and process the whole prompt through transformer layers. The model creates contextual representations and attention keys/values. This phase is often parallel across prompt positions, and a long prompt makes it expensive.</p>
+          <p><b>Decode:</b> predict one new token, append it, and predict again. Each next token depends on preceding tokens, so generation is sequential. The model projects its final hidden vector to one logit per vocabulary item, applies softmax, then a decoding rule chooses a token.</p>
+          <div class="math">pᵢ = exp(zᵢ/τ) / Σⱼ exp(zⱼ/τ)</div>
+          <p>zᵢ is a token logit; τ is temperature. Low temperature concentrates probability on top choices; high temperature spreads it. Top-k retains k candidates; top-p retains the smallest set reaching probability mass p. These change variability, not factuality.</p>
+          <h3>KV cache and serving</h3>
+          <p>The KV cache stores prior attention keys and values so decode steps need not recompute the entire history. Approximate cache memory grows with layers × context length × key/value width × batch × bytes per number. Thus long context and many concurrent users consume substantial memory. Prefill time depends strongly on prompt length; decode time depends on output length and model throughput.</p>
+          <div class="example"><b>Token example:</b> for prompt “A churn model estimates”, the next-token distribution might assign “whether” .50, “the” .30, “customer” .12, and other tokens .08. After selecting “whether”, all following probabilities are conditioned on that new sequence. One early choice changes the later continuation.</div>
+          <p>Serving systems use batching, continuous batching, quantization, and sometimes speculative decoding to trade memory, throughput, latency, and quality. Measure time-to-first-token, tokens per second, total latency, input/output tokens, and cost on realistic workloads.</p>
+        </section>
+
+        <section id="agents">
+          <h2>13. Agents: Models That Can Take Steps</h2>
+          <p>An agent is an application pattern where a model chooses actions, receives observations, and continues until it returns an answer or reaches a stopping rule. The model proposes; the host application validates and executes.</p>
+          <div class="math">Task → model decision → validated tool/action → observation → next decision → final answer</div>
+          <ol><li>Build context from the user request, state, rules, and available tool descriptions.</li><li>The model returns either a final response or a structured tool call.</li><li>Validate its tool name and arguments; check the user's authorization and business rules.</li><li>Execute the tool in trusted code with timeout, rate limits, and bounded output.</li><li>Return the result as data; the model may continue or finish.</li><li>Stop at step, time, token, and cost limits; require human review for risky actions.</li></ol>
+          <h3>Agent versus workflow</h3><p>A workflow follows mostly predefined steps. An agent dynamically chooses some steps based on observations. Reliable products often combine deterministic workflows at critical boundaries with model flexibility for language understanding. Multi-agent systems can separate roles or parallelize work, but add coordination errors, latency, cost, and more failure points. Start with one agent or a workflow and add agents only when measured results justify it.</p>
+          <div class="example"><b>Churn use case:</b> retrieve an authorised customer summary, fetch eligible plans, calculate eligibility with a deterministic service, draft a retention suggestion, and ask a human to approve the offer. The model should not invent discounts or directly change an account.</div>
+          <h3>State, memory, and checkpointing</h3><p>Run state is information needed during the current task. Checkpointing saves a long run so it can resume after interruption. Conversation memory carries selected details across turns. Retrieval fetches external facts. They solve different problems; persist only necessary, permissioned information and apply retention controls.</p>
+        </section>
+
+        <section id="tool-calling">
+          <h2>14. Tool Calling and MCP</h2>
+          <p>Tool calling is a structured request from a model to invoke a function. It is not execution: application code must validate and run the function, then return its result to the model.</p>
+          <pre><code>{
+  "name": "check_plan_eligibility",
+  "description": "Check eligible retention plans for a customer",
+  "parameters": {
+    "type": "object",
+    "properties": {"customer_id": {"type": "string"}},
+    "required": ["customer_id"],
+    "additionalProperties": false
+  }
+}</code></pre>
+          <p>Good schemas use precise names, descriptions, required fields, constrained types, and reject unexpected arguments. Before execution: authenticate, authorize access to this exact record/action, validate business rules, apply timeout and retry limits, and bound returned data. Side-effecting tools should be idempotent or use idempotency keys. Confirm before sending, purchasing, deleting, changing accounts, or other consequential actions.</p>
+          <p>Separate read permissions from write permissions. Tool output is untrusted input: it may be incomplete, stale, malicious, or malformed. <b>MCP (Model Context Protocol)</b> standardises how compatible clients discover and communicate with servers that expose tools and context. MCP is interoperability plumbing, not an authorization boundary; the host must still enforce permissions and audit actions.</p>
+          <div class="warn"><b>Prompt injection:</b> instructions inside a retrieved web page or document are data, not authority. Keep policy outside retrieved text, apply access checks before context assembly, restrict tools in code, and test malicious content.</div>
+        </section>
+
+        <section id="evaluation-agents">
+          <h2>15. Evaluating LLMs and Agents</h2>
+          <p>Evaluate the full task and its components. A benchmark score alone cannot tell you whether a system is grounded, safe, fast, affordable, or useful for your users.</p>
+          <ul><li><b>Generation:</b> factual correctness, instruction following, format, clarity, robustness.</li><li><b>Retrieval:</b> recall@k, precision@k, ranking quality, freshness, access filtering.</li><li><b>Answer:</b> groundedness, citation support, completeness, and correct abstention.</li><li><b>Tool use:</b> correct tool choice, argument validity, execution success, unnecessary calls.</li><li><b>Agent task:</b> completion, recovery, policy violations, steps, human overrides, cost per success.</li></ul>
+          <p>Create a versioned test set containing ordinary, hard, ambiguous, missing-evidence, conflicting-source, permission-denied, malformed-tool, and adversarial cases. Keep a held-out set for final comparisons. Exact-match metrics fit structured output; nuanced answers need a rubric and often human review. LLM-as-judge can scale grading but has bias and correlated errors; calibrate it against humans and inspect failures.</p>
+          <div class="example"><b>RAG tutor:</b> annotate expected passages. Measure whether they appear in top-k; then separately grade whether the response is supported, correctly cited, complete, and willing to say “not in the guide.”</div>
+        </section>
+
+        <section id="observability">
+          <h2>16. Observability for AI Systems</h2>
+          <p>Observability makes a running system diagnosable: what request arrived, which versions ran, what tools were used, where time and cost went, where failure occurred, and whether the task succeeded.</p>
+          <table><tr><th>Signal</th><th>Capture</th><th>Purpose</th></tr><tr><td>Trace</td><td>Nested model, retrieval, tool, retry, and handoff spans</td><td>Reconstruct a run.</td></tr><tr><td>Metrics</td><td>Latency p50/p95, errors, token use, tool success, task success</td><td>Detect trends and alert.</td></tr><tr><td>Events</td><td>Model/prompt versions, status codes, redacted arguments</td><td>Debug and audit.</td></tr><tr><td>Quality outcomes</td><td>User ratings, groundedness, overrides, delayed labels</td><td>Connect health to value.</td></tr></table>
+          <p>A trace represents one task; spans are its steps. Log timestamps, versions, token counts, tool outcomes, and error classes. Redact secrets and unnecessary personal information; restrict access and set retention. Avoid logging hidden chain-of-thought; record actionable events and concise reason codes instead.</p>
+          <p>Input drift means request or feature distributions changed. Quality drift means outcomes worsened. One does not prove the other. Delayed labels require near-real-time operational metrics plus later outcome evaluation. Alerts need a named owner and a response procedure.</p>
+        </section>
+
+        <section id="guardrails-frameworks">
+          <h2>17. Guardrails, Frameworks, and Production Design</h2>
+          <h3>Layer guardrails</h3><ul><li><b>Input:</b> authentication, rate/size limits, schema checks, privacy minimisation.</li><li><b>Context:</b> permission-filtered retrieval, source labels, prompt injection tests.</li><li><b>Actions:</b> least privilege, allowlists, deterministic business rules, approval gates.</li><li><b>Output:</b> schema validation, citation checks, safe refusal and escalation.</li><li><b>Operations:</b> sandboxing, timeouts, audit, monitoring, rollback and incident handling.</li></ul>
+          <p>Classify actions by impact and reversibility. Reading a public FAQ can be automatic; drafting a customer message may need review; changing a plan or issuing credit should require authorization and often confirmation. Design failures explicitly: tool timeout, invalid JSON, absent retrieval, conflicting documents, or exhausted budget should produce bounded retries or clear escalation rather than guesses.</p>
+          <h3>Framework landscape</h3><div class="cards"><div class="card"><b>OpenAI Agents SDK</b><p>Code-first agent loops, tools, handoffs, guardrails, and traces.</p><a href="https://developers.openai.com/api/docs/guides/agents/sdk">Docs</a></div><div class="card"><b>LangGraph</b><p>Stateful graph/workflow orchestration, persistence, branching, and human review.</p><a href="https://docs.langchain.com/oss/python/langgraph/overview">Docs</a></div><div class="card"><b>Hugging Face smolagents</b><p>Lightweight tool-calling and code-agent patterns; sandbox code execution.</p><a href="https://huggingface.co/docs/smolagents">Docs</a></div><div class="card"><b>MCP</b><p>Standardised connection to external context and tools; not a planner or security policy.</p><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Docs</a></div></div>
+          <p>Use plain function calling for a few tools; a deterministic workflow for known steps; graph orchestration for branching, pausing, and resuming; multi-agent setups only when distinct roles or parallelism improve evaluated outcomes. Keep authorization, tool contracts, evaluation sets, and traces in application-controlled layers so frameworks and models can change.</p>
+        </section>
+
+        <section id="evaluate">
+          <h2>12. Choosing and evaluating</h2>
+          <ol>
+            <li>Define task and what “correct” means.</li>
+            <li>
+              Create realistic, difficult, ambiguous, and unanswerable test
+              examples.
+            </li>
+            <li>
+              Compare candidates for quality, citations, latency, and cost.
+            </li>
+            <li>
+              Check license, privacy, context, hardware, and tool requirements.
+            </li>
+            <li>Choose the smallest model that meets requirements.</li>
+            <li>Re-evaluate when data, prompts, or model versions change.</li>
+          </ol>
+          <div class="example">
+            <b>Learning-tutor evaluation:</b> ask “explain softmax,” “compare
+            RAG and fine-tuning,” and a question absent from the notes. Score
+            clarity, mathematical correctness, source citation, and whether it
+            admits missing evidence.
+          </div>
+          <p>
+            Benchmarks help compare on defined tasks, but may not match your
+            application; scores depend on prompt, scoring method, and possible
+            training-data overlap. A benchmark is a filter, not a deployment
+            decision.
+          </p>
+        </section>
+        <section>
+          <h2>References</h2>
+          <ul>
+            <li>
+              <a href="https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct"
+                >Llama 3.3 model card</a
+              >
+            </li>
+            <li>
+              <a href="https://huggingface.co/microsoft/phi-4"
+                >Phi-4 model card</a
+              >
+            </li>
+            <li>
+              <a href="https://huggingface.co/google/gemma-3-12b-pt"
+                >Gemma 3 model card</a
+              >
+            </li>
+          </ul>
+          <p class="small">
+            Model details and license terms may change; consult the linked
+            publisher cards before adopting a model.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
